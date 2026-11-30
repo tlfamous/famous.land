@@ -45,7 +45,7 @@ export default async function SaunaProjectPage() {
         <dt>Footprint</dt><dd>8 ft diameter circle with one quadrant squared off, about 53.7 sq ft</dd>
         <dt>Walls</dt><dd>9 ft tall, 2×4 studs at 16″ on center, CDX sheathing</dd>
         <dt>Siding</dt><dd>LP SmartSide ExpertFinish, Harvest Honey, installed vertically: 38 Series 6″ boards (5.84″ face) to follow the curve</dd>
-        <dt>Window</dt><dd>Curved shower-door glass: two 24″ curved panes with a ½″ post between them. Glass is 6 ft tall and starts 6″ off the ground. Three-layer steam-bent cedar header.</dd>
+        <dt>Window</dt><dd>Curved shower-door glass: two 24″ curved panes with a ½″ post between them. Glass is 6 ft tall and starts 6″ off the ground. Three-layer steam-bent cedar header. Glass is an American Standard Ovation Curve sliding shower door (bought).</dd>
         <dt>Sill</dt><dd>Alder inside, black PVC outside</dd>
         <dt>Roof</dt><dd>Reads flat from the side, finished with a thin copper ring at the top of the boards</dd>
         <dt>Chimney</dt><dd>Straight stainless pipe that rises inside the entry, so it's only visible above the roof</dd>
@@ -53,6 +53,7 @@ export default async function SaunaProjectPage() {
         <dt>Stove</dt><dd>HUUM HIVE Flow, 9.8 kW wood-fired</dd>
         <dt>Interior</dt><dd>Foil vapor barrier and 1×4 thermo-aspen tongue-and-groove (STS4)</dd>
         <dt>Slab</dt><dd>4″ concrete with welded wire mesh, over XPS foam</dd>
+        <dt>Rainscreen</dt><dd>4″ dimpled HDPE membrane wrapped around the slab perimeter at ground level, separating the wall framing from the slab and giving water a drainage path</dd>
       </dl>
     </div>
   </section>
@@ -183,10 +184,49 @@ export default async function SaunaProjectPage() {
   <section className="pj-block" id="materials">
     <h2>Materials and shopping list</h2>
     <p>Quantities are still to be worked out. Status shows what has actually been ordered. Prices are as listed by sellers when researched and may have changed.</p>
+
+    <h3>Confirmed items</h3>
+    <div className="pj-grid pj-two">
+      <figure>
+        <a href="/projects-assets/sauna/items/shower-door-product.jpg"><img className="pj-contain" src="/projects-assets/sauna/items/shower-door-product.jpg" alt="American Standard Ovation Curve frameless sliding shower door with curved clear glass and silver hardware" width="1200" height="1200" loading="lazy" /></a>
+        <figcaption>
+          <strong>Window glass: American Standard Ovation Curve</strong>, 46–48 in. W × 72 in. H sliding frameless barn shower door, Silver Shine. The two curved panels become the sauna window.
+        </figcaption>
+      </figure>
+      <div>
+        <h3>Curved shower door (window glass)</h3>
+        <dl className="pj-specs">
+          <dt>Glass</dt><dd>1/4″ (6 mm) clear tempered, ANSI Z97.1. Can&apos;t be cut or drilled.</dd>
+          <dt>Size</dt><dd>72″ H × 46-1/4″ overall W</dd>
+          <dt>Curve</dt><dd>2-13/16″ projection</dd>
+          <dt>Weight</dt><dd>82.74 lb</dd>
+          <dt>Hardware</dt><dd>Silver Shine</dd>
+          <dt>Model</dt><dd>AM00845400.213</dd>
+          <dt>UPC</dt><dd>193406241563</dd>
+          <dt>Home Depot</dt><dd>Internet #317855081 · Store SKU 1007885829</dd>
+          <dt>Order</dt><dd>Home Depot WK14563146, ordered Jan 24, 2026, picked up Feb 1, 2026 (Keene, NH)</dd>
+          <dt>Cost</dt><dd>$499.00 (no tax, free pickup)</dd>
+          <dt>Links</dt><dd><a href="https://www.homedepot.com/p/American-Standard-Ovation-Curve-46-48-in-W-x-72-in-H-Sliding-Frameless-Barn-Shower-Door-in-Silver-Shine-AM00845400-213/317855081" rel="noopener noreferrer" target="_blank">Home Depot product page</a> · <a href="https://res.cloudinary.com/american-bath-group/image/upload/lixil/american-standard/spec-sheets/specs-am00845400-ovationcurve-48x72-frameless-shower-door-lo.pdf" rel="noopener noreferrer" target="_blank">Spec sheet (PDF)</a></dd>
+        </dl>
+
+        <h3>4″ dimpled rainscreen</h3>
+        <dl className="pj-specs">
+          <dt>Product</dt><dd>DRY-UP Dimple Board, 4″ wide × 65′ roll (SKU DB-04-R)</dd>
+          <dt>Material</dt><dd>HDPE membrane, about 24 mil, 5/16″ dimple height</dd>
+          <dt>Role</dt><dd>Wraps the slab perimeter at ground level to separate the exterior wall and frame from the slab and give water a drainage path</dd>
+          <dt>Order</dt><dd>Resch Enterprises (Do-It-Yourself Basement Solutions), order #11308, invoice #13637, Jan 24, 2026. Delivered Jan 29, 2026.</dd>
+          <dt>Cost</dt><dd>$66.38 ($38.95 + $27.43 freight, no tax)</dd>
+        </dl>
+      </div>
+    </div>
+
+    <h3>Full list</h3>
     <div className="pj-table-wrap"><table>
       <thead><tr><th>Item</th><th>Choice and options</th><th className="pj-num">Listed price</th><th>Status</th></tr></thead>
       <tbody>
         <tr><td><strong>Finn Sauna order (quote #348)</strong></td><td>800 lineal ft 1×4 STS4 thermo-aspen T&amp;G · HUUM HIVE Flow 9.8 kW · 10 boxes of stones · HUUM backside thru-wall chimney kit · glass door with alder frame, 27⅛″ × 75″</td><td className="pj-num">Quote total $11,425.06 (Nov 20, before revision)</td><td><span className="pj-pill pj-ok">Ordered</span> Quote approved and deposit paid Nov 20; Finn ordered the wood Nov 24</td></tr>
+        <tr><td>Window glass</td><td>American Standard Ovation Curve 46–48 in. × 72 in. sliding frameless shower door, Silver Shine (model AM00845400.213)</td><td className="pj-num">$499.00</td><td><span className="pj-pill pj-ok">Bought</span> Picked up Feb 1, 2026</td></tr>
+        <tr><td>Dimpled rainscreen</td><td>DRY-UP Dimple Board 4″ × 65′ roll (DB-04-R), slab perimeter</td><td className="pj-num">$38.95 + $27.43 freight</td><td><span className="pj-pill pj-ok">Bought</span> Delivered Jan 29, 2026</td></tr>
         <tr><td>Concrete and mesh</td><td>Quikrete 60 lb concrete mix ×20 · welded wire mesh sheets 42″ × 84″ ×4</td><td className="pj-num">$97.00 · $71.48</td><td><span className="pj-pill pj-ok">Bought</span> Nov 6–7, used in the slab</td></tr>
         <tr><td>Siding</td><td>LP SmartSide ExpertFinish 38 Series, Harvest Honey, 6″ (5.84″ face), 3/8″ × 16 ft. Cedar Texture or Brushed Smooth. Plus Harvest Honey touch-up kit.</td><td className="pj-num">By quote</td><td><span className="pj-pill pj-muted">Planned</span></td></tr>
         <tr><td>Low supply vent (4″ stainless)</td><td>Europlast DM100i disc valve · Europlast DMT100i flat face · Unique Bargains 304 adjustable diffuser</td><td className="pj-num">$16.44 · $21.91 · $22.49</td><td><span className="pj-pill pj-muted">Planned</span> pick one</td></tr>
@@ -209,6 +249,8 @@ export default async function SaunaProjectPage() {
     <div className="pj-table-wrap"><table>
       <thead><tr><th>Date</th><th>Vendor</th><th>What</th><th className="pj-num">Amount</th></tr></thead>
       <tbody>
+        <tr><td>Jan 24, 2026</td><td>Resch Enterprises</td><td>DRY-UP Dimple Board 4″ × 65′ roll ($38.95) + freight ($27.43), no tax. Order #11308, invoice #13637. Delivered Jan 29.</td><td className="pj-num">$66.38</td></tr>
+        <tr><td>Jan 24, 2026</td><td>Home Depot</td><td>American Standard Ovation Curve shower door (window glass), order WK14563146, no tax. Picked up Feb 1 in Keene, NH.</td><td className="pj-num">$499.00</td></tr>
         <tr><td>Nov 6, 2026</td><td>Home Depot</td><td>Quikrete 60 lb ×20 ($97.00), welded wire mesh 42″ × 84″ ×4 ($71.48), tax $10.53. Picked up Nov 7.</td><td className="pj-num">$179.01</td></tr>
         <tr><td>Nov 20, 2026</td><td>Finn Sauna</td><td>Deposit on quote #348 (wood, stove, stones, chimney kit, door)</td><td className="pj-num">$5,376.50</td></tr>
         <tr><td>TBD</td><td>Finn Sauna</td><td>Balance on quote #348</td><td className="pj-num pj-blank">to be filled in</td></tr>
@@ -218,7 +260,7 @@ export default async function SaunaProjectPage() {
         <tr><td>Nov</td><td>?</td><td>OSB roof deck</td><td className="pj-num pj-blank">to be filled in</td></tr>
         <tr><td>Nov</td><td>?</td><td>Metal edge form, R-15 batts, fasteners</td><td className="pj-num pj-blank">to be filled in</td></tr>
       </tbody>
-      <tfoot><tr><td colSpan={3}>Recorded so far</td><td className="pj-num">$5,555.51</td></tr></tfoot>
+      <tfoot><tr><td colSpan={3}>Recorded so far</td><td className="pj-num">$6,120.89</td></tr></tfoot>
     </table></div>
     <p className="pj-note">Not counted: a Nov 15 Home Depot order for a rub brick and diamond polishing pads ($38.78) that may have been for finishing the slab edge. Needs confirming.</p>
   </section>
