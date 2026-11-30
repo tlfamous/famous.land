@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
+import { requireAdminPage } from "@/lib/adminAuth";
 import "./projects.css";
 
 export const metadata: Metadata = {
   title: "Projects · Famous Land",
-  description: "Build projects around Famous Land on Lake Monomonac."
+  description: "Build projects around Famous Land on Lake Monomonac.",
+  robots: { index: false, follow: false, nocache: true }
 };
 
-export default function ProjectsPage() {
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
+export default async function ProjectsPage() {
+  await requireAdminPage("/projects");
+
   return (
     <div className="pj-root pj-wrap">
   <div className="pj-hero">

@@ -19,8 +19,7 @@ export function Header() {
       href: isTesterMode ? `/quest?scan_source=${TESTER_SCAN_SOURCE}` : "/quest",
       label: "Quest",
       pathname: "/quest"
-    },
-    { href: "/projects", label: "Projects", pathname: "/projects" }
+    }
   ];
 
   useEffect(() => {

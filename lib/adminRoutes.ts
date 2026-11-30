@@ -4,6 +4,7 @@ export const adminNavLinks = [
   { href: "/quest/admin/game", label: "Game" },
   { href: "/test", label: "Test" },
   { href: "/maps", label: "Land" },
+  { href: "/projects", label: "Projects" },
   { href: "/quest/admin/players", label: "Players" },
   { href: "/quest/admin/messages", label: "Messages" },
   { href: "/quest/admin/backlog", label: "Feature Backlog" }

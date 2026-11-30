@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
+import { requireAdminPage } from "@/lib/adminAuth";
 import "../projects.css";
 
 export const metadata: Metadata = {
   title: "Round wood-fired sauna · Famous Land",
-  description: "Build log for an 8 ft round wood-fired sauna on Lake Monomonac, Winchendon MA: design, mockups, timeline, HUUM specs, materials, expenses and decisions."
+  description: "Build log for an 8 ft round wood-fired sauna on Lake Monomonac, Winchendon MA: design, mockups, timeline, HUUM specs, materials, expenses and decisions.",
+  robots: { index: false, follow: false, nocache: true }
 };
 
-export default function SaunaProjectPage() {
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
+export default async function SaunaProjectPage() {
+  await requireAdminPage("/projects/sauna");
+
   return (
     <div className="pj-root pj-wrap">
   <div className="pj-hero">

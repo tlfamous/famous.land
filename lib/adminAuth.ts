@@ -340,7 +340,9 @@ export function normalizeAdminNextPath(value: string | null | undefined, fallbac
       path === "/homes/manage" ||
       path.startsWith("/homes/manage/") ||
       path === "/july2026/admin" ||
-      path.startsWith("/july2026/admin/");
+      path.startsWith("/july2026/admin/") ||
+      path === "/projects" ||
+      path.startsWith("/projects/");
 
     if (!allowed || path.includes("/sign-in")) return fallback;
     return `${path}${parsed.search}${parsed.hash}`;
