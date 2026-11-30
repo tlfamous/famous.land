@@ -19,7 +19,8 @@ export function Header() {
       href: isTesterMode ? `/quest?scan_source=${TESTER_SCAN_SOURCE}` : "/quest",
       label: "Quest",
       pathname: "/quest"
-    }
+    },
+    { href: "/projects", label: "Projects", pathname: "/projects" }
   ];
 
   useEffect(() => {
@@ -41,7 +42,9 @@ export function Header() {
         <nav aria-label={navLabel}>
           {navLinks.map((link) => (
             <Link
-              aria-current={pathname === link.pathname ? "page" : undefined}
+              aria-current={
+                pathname === link.pathname || pathname.startsWith(`${link.pathname}/`) ? "page" : undefined
+              }
               href={link.href}
               key={link.href}
             >
