@@ -3,6 +3,11 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { GuideRenderer } from "@/components/homes/GuideRenderer";
 import styles from "@/components/homes/homes.module.css";
 import {
+  getGuidePhotography,
+  guideIncludesPhotography,
+  toRenderedGuidePhotos
+} from "@/lib/homePhotography";
+import {
   getPublicGuideBySlug,
   resolvePublishedHomeSlugRedirect
 } from "@/lib/property-ops";
@@ -44,12 +49,15 @@ export default async function PublicGuidePage({ params }: PublicGuidePageProps) 
           publicName: guide.publicName,
           slug: guide.slug,
           publishedAt: guide.publishedAt,
-          media: guide.media.map((media) => ({
-            id: media.id,
-            title: media.title,
-            altText: media.altText,
-            src: `/homes/${encodeURIComponent(guide.slug)}/media/${encodeURIComponent(media.id)}`
-          })),
+          media: guideIncludesPhotography(guide.publicName, guide.slug) ? [
+            ...toRenderedGuidePhotos(getGuidePhotography(guide.publicName, guide.slug)),
+            ...guide.media.map((media) => ({
+              id: media.id,
+              title: media.title,
+              altText: media.altText,
+              src: `/homes/${encodeURIComponent(guide.slug)}/media/${encodeURIComponent(media.id)}`
+            }))
+          ] : [],
           sections: guide.sections.map((section) => ({
             id: section.id,
             type: section.sectionType,

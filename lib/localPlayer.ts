@@ -3,6 +3,7 @@
 import { markers } from "@/lib/markers";
 
 const PLAYER_ID_KEY = "famous-land-player-id-v1";
+const DEVICE_ID_KEY = "famous-land-device-id-v1";
 const FOUND_MARKERS_KEY = "famous-land-found-markers-v1";
 const SCAN_LOG_KEY = "famous-land-scan-log-v1";
 const MARKER_VISITS_KEY = "famous-land-marker-visits-v1";
@@ -52,6 +53,17 @@ export function getOrCreatePlayerId(): string {
   const playerId = crypto.randomUUID();
   window.localStorage.setItem(PLAYER_ID_KEY, playerId);
   return playerId;
+}
+
+export function getOrCreateDeviceId(): string {
+  if (!canUseStorage()) return "";
+
+  const existing = window.localStorage.getItem(DEVICE_ID_KEY);
+  if (existing) return existing;
+
+  const deviceId = crypto.randomUUID();
+  window.localStorage.setItem(DEVICE_ID_KEY, deviceId);
+  return deviceId;
 }
 
 export function getExistingPlayerId(): string {

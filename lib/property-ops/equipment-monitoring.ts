@@ -1,7 +1,9 @@
 import { decryptHomeSecretJson, encryptHomeSecretJson } from "./crypto";
 import {
+  controlDreoHeater as sendDreoHeaterControl,
   getReadOnlyHomeProvider,
   ProviderAuthenticationError,
+  type DreoHeaterControl,
   type HomeIntegrationCredentials,
   type NormalizedEquipmentReading
 } from "./equipment-providers";
@@ -102,7 +104,7 @@ type AlertCondition = {
 };
 
 const READINGS_RETENTION_MS = 90 * 24 * 60 * 60 * 1000;
-const SOURCE_STALE_MS = 6 * 60 * 60 * 1000;
+const MOPEKA_SOURCE_STALE_MS = 24 * 60 * 60 * 1000;
 
 export function isLowPropaneAlertActive(
   fillPercent: number | undefined,
@@ -121,7 +123,7 @@ export function isMopekaSourceStale(
   if (!sourceUpdatedAt) return true;
   return (
     new Date(observedAt).valueOf() - new Date(sourceUpdatedAt).valueOf() >
-    SOURCE_STALE_MS
+    MOPEKA_SOURCE_STALE_MS
   );
 }
 
@@ -205,6 +207,13 @@ function hintAccount(username: string) {
   return `•••${username.slice(-4)}`;
 }
 
+function providerEquipmentName(provider: HomeIntegrationProvider) {
+  if (provider === "mopeka") return "Propane monitor";
+  if (provider === "econet") return "Water heater";
+  if (provider === "dreo") return "Space heater";
+  return "Climate controller";
+}
+
 function nextPoll(observedAt: string, minutes = 60) {
   return new Date(new Date(observedAt).valueOf() + minutes * 60_000).toISOString();
 }
@@ -256,6 +265,22 @@ async function getIntegrationByProvider(
   provider: HomeIntegrationProvider
 ): Promise<HomeIntegration | undefined> {
   return (await listHomeIntegrations(homeId)).find((item) => item.provider === provider);
+}
+
+async function getAnyIntegrationByProvider(
+  provider: HomeIntegrationProvider
+): Promise<HomeIntegration | undefined> {
+  const d1 = await getHomesD1();
+  if (d1) {
+    const row = await d1
+      .prepare("select * from home_integrations where provider = ? order by created_at asc limit 1")
+      .bind(provider)
+      .first<IntegrationRow>();
+    return row ? integrationFromRow(row) : undefined;
+  }
+  const store = await readLocalHomesStore();
+  const integration = (store.integrations || []).find((item) => item.provider === provider);
+  return integration ? structuredClone(integration) : undefined;
 }
 
 async function credentialsForIntegration(
@@ -428,16 +453,41 @@ export async function connectHomeIntegration(
   credentials: HomeIntegrationCredentials
 ): Promise<{ integration: HomeIntegration; devices: DiscoveredHomeDevice[] }> {
   await assertHome(homeId);
-  const cleaned = {
-    username: credentials.username.trim(),
-    password: credentials.password
-  };
+  let cleaned: HomeIntegrationCredentials;
+  if (provider === "cielo") {
+    const apiKey = credentials.apiKey?.trim();
+    if (apiKey) {
+      cleaned = { apiKey };
+    } else if (credentials.username?.trim() && credentials.password) {
+      cleaned = {
+        username: credentials.username.trim(),
+        password: credentials.password
+      };
+    } else {
+      const connectedCielo = await getAnyIntegrationByProvider("cielo");
+      if (!connectedCielo) {
+        throw new Error(
+          "Connect a Cielo/MRCOOL account with its app email and password before reusing it."
+        );
+      }
+      cleaned = await credentialsForIntegration(connectedCielo);
+    }
+  } else {
+    cleaned = {
+      username: credentials.username?.trim() || "",
+      password: credentials.password || ""
+    };
+  }
   const devices = await getReadOnlyHomeProvider(provider).discover(cleaned);
   if (!devices.length) {
     throw new Error(
       provider === "mopeka"
         ? "No cloud-connected Mopeka sensor was found on that account."
-        : "No EcoNet water heater was found on that account."
+        : provider === "econet"
+          ? "No EcoNet water heater was found on that account."
+          : provider === "cielo"
+            ? "No cloud-connected Cielo/MRCOOL climate controller was returned by that account."
+            : "No cloud-connected Dreo heater was found on that account."
     );
   }
 
@@ -449,7 +499,10 @@ export async function connectHomeIntegration(
     homeId,
     provider,
     status: selected ? "connected" : "verification_pending",
-    accountHint: hintAccount(cleaned.username),
+    accountHint:
+      provider === "cielo" && !cleaned.username
+        ? "Cielo API key"
+        : hintAccount(cleaned.username || ""),
     ...(selected
       ? {
           externalDeviceId: selected.id,
@@ -478,21 +531,47 @@ export async function selectHomeIntegrationDevice(
   integrationId: string,
   externalDeviceId: string
 ) {
+  return selectHomeIntegrationDevices(homeId, integrationId, [externalDeviceId]);
+}
+
+export async function selectHomeIntegrationDevices(
+  homeId: string,
+  integrationId: string,
+  externalDeviceIds: string[]
+) {
   const integration = await getHomeIntegration(homeId, integrationId);
   if (!integration) throw new Error("Equipment integration not found.");
+  const uniqueIds = [...new Set(externalDeviceIds.map((id) => id.trim()).filter(Boolean))];
+  if (!uniqueIds.length) throw new Error("Choose at least one discovered device.");
+  if (integration.provider !== "cielo" && uniqueIds.length !== 1) {
+    throw new Error("Choose one device for this provider.");
+  }
   const credentials = await credentialsForIntegration(integration);
   const devices = await getReadOnlyHomeProvider(integration.provider).discover(credentials);
-  const selected = devices.find((device) => device.id === externalDeviceId);
-  if (!selected) throw new Error("Choose a device returned by the connected vendor account.");
+  const selected = uniqueIds.map((id) => devices.find((device) => device.id === id));
+  if (selected.some((device) => !device)) {
+    throw new Error("Choose devices returned by the connected vendor account.");
+  }
+  const selectedDevices = selected as DiscoveredHomeDevice[];
   const now = new Date().toISOString();
   await saveIntegration({
     ...integration,
     status: "connected",
-    externalDeviceId: selected.id,
-    externalDeviceName: selected.name,
-    externalLocationId: selected.locationId,
-    externalLocationName: selected.locationName,
-    metadata: selected.metadata,
+    externalDeviceId: selectedDevices.map((device) => device.id).join(","),
+    externalDeviceName:
+      selectedDevices.length === 1
+        ? selectedDevices[0].name
+        : `${selectedDevices.length} climate zones`,
+    externalLocationId:
+      selectedDevices.length === 1 ? selectedDevices[0].locationId : undefined,
+    externalLocationName:
+      selectedDevices.length === 1
+        ? selectedDevices[0].locationName
+        : "Cielo/MRCOOL account",
+    metadata:
+      selectedDevices.length === 1
+        ? selectedDevices[0].metadata
+        : { deviceCount: selectedDevices.length },
     consecutiveFailures: 0,
     nextPollAt: now,
     lastError: undefined,
@@ -523,6 +602,25 @@ export async function disconnectHomeIntegration(homeId: string, integrationId: s
       (item) => item.secretName !== secretName(integrationId)
     );
   });
+}
+
+/** Controls are limited to one Dreo setting at a time; refresh persists result. */
+export async function controlDreoHomeHeater(
+  homeId: string,
+  integrationId: string,
+  control: DreoHeaterControl
+) {
+  const integration = await getHomeIntegration(homeId, integrationId);
+  if (!integration || integration.homeId !== homeId) throw new Error("Dreo heater integration not found.");
+  if (integration.provider !== "dreo" || !integration.externalDeviceId) {
+    throw new Error("Choose a connected Dreo heater before controlling it.");
+  }
+  await sendDreoHeaterControl(
+    await credentialsForIntegration(integration),
+    integration.externalDeviceId,
+    control
+  );
+  return syncHomeIntegration(homeId, integrationId);
 }
 
 async function saveReading(
@@ -639,7 +737,7 @@ async function applyAlertCondition(condition: AlertCondition): Promise<HomeAlert
       provider: condition.integration.provider,
       deviceName:
         condition.integration.externalDeviceName ||
-        (condition.integration.provider === "mopeka" ? "Propane monitor" : "Water heater"),
+        providerEquipmentName(condition.integration.provider),
       dedupeKey,
       alertType: condition.alertType,
       severity: condition.severity,
@@ -742,7 +840,7 @@ function metricNumber(reading: HomeEquipmentReading, key: string) {
 async function evaluateReading(integration: HomeIntegration, reading: HomeEquipmentReading) {
   const deviceName =
     integration.externalDeviceName ||
-    (integration.provider === "mopeka" ? "Propane monitor" : "Water heater");
+    providerEquipmentName(integration.provider);
 
   await applyAlertCondition({
     integration,
@@ -787,7 +885,37 @@ async function evaluateReading(integration: HomeIntegration, reading: HomeEquipm
       severity: "warning",
       active: isMopekaSourceStale(reading.observedAt, reading.sourceUpdatedAt),
       title: "Propane monitor has stopped updating",
-      description: "Mopeka's latest source reading is more than six hours old.",
+      description: "Mopeka's latest source reading is more than 24 hours old.",
+      observedAt: reading.observedAt
+    });
+    return;
+  }
+
+  if (integration.provider === "cielo") {
+    const offlineZoneCount = metricNumber(reading, "offlineZoneCount") ?? 0;
+    await applyAlertCondition({
+      integration,
+      alertType: "cielo.offline",
+      severity: "warning",
+      active: offlineZoneCount > 0,
+      title: offlineZoneCount === 1 ? "A climate zone is offline" : "Climate zones are offline",
+      description:
+        offlineZoneCount > 0
+          ? `${offlineZoneCount} selected ${offlineZoneCount === 1 ? "zone is" : "zones are"} not responding in Cielo.`
+          : "All selected Cielo climate zones are online.",
+      observedAt: reading.observedAt
+    });
+    return;
+  }
+
+  if (integration.provider === "dreo") {
+    await applyAlertCondition({
+      integration,
+      alertType: "dreo.offline",
+      severity: "warning",
+      active: !reading.online,
+      title: "Dreo heater is offline",
+      description: "Dreo reports that the space heater is not connected to its cloud service.",
       observedAt: reading.observedAt
     });
     return;
@@ -881,7 +1009,7 @@ export async function syncHomeIntegration(homeId: string, integrationId: string)
     await saveIntegration(updated);
     const deviceName =
       updated.externalDeviceName ||
-      (updated.provider === "mopeka" ? "Propane monitor" : "Water heater");
+      providerEquipmentName(updated.provider);
     await applyAlertCondition({
       integration: updated,
       alertType: "integration.authentication",

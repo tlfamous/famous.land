@@ -36,10 +36,6 @@ export default async function LakeMonomonac2026PrizePage() {
             Walk to the boat ramp spot marked on the map. There will be a bin there.
             Inside the bin is a lock box with the grand prize.
           </p>
-          <div className="prize-lock-code" aria-label="Lock box combination code">
-            <span>Lock box code</span>
-            <strong>1234</strong>
-          </div>
         </div>
         <div className="prize-claim-map" aria-label="Boat Launch prize pickup map">
           <ZonePreviewMap activeSlug="treetop-terrace" activeMarkerId="FF-TREE-016" />
@@ -56,7 +52,7 @@ export default async function LakeMonomonac2026PrizePage() {
         <article className="report-stat-card">
           <span>Step 2</span>
           <strong>Open the lock box</strong>
-          <small>Use combination 1234 on the lock box inside the bin.</small>
+          <small>The lock box is inside the bin.</small>
         </article>
         <article className="report-stat-card">
           <span>Step 3</span>

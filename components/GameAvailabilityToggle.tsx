@@ -18,11 +18,6 @@ export function GameAvailabilityToggle({
       <div>
         <p className="eyebrow">Game status</p>
         <h2>{isEnabled ? "Game is on" : "Game is off"}</h2>
-        <p>
-          {isEnabled
-            ? "Players can open QR markers, quest progress, and save-progress flows."
-            : "Players see the branded Famous Land contact page instead of the game."}
-        </p>
       </div>
       <div className="game-availability-actions">
         <form action={updateGameAvailability}>

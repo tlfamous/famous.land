@@ -137,6 +137,11 @@ function requiredText(value: string, field: string, maximum = 10_000): string {
   return normalized;
 }
 
+function guideSectionBody(value: string, sectionType: GuideSection["sectionType"]): string {
+  if (sectionType === "wifi") return optionalText(value, 5_000) ?? "";
+  return requiredText(value, "Section body", 5_000);
+}
+
 function validateTimezone(value: string): string {
   const timezone = requiredText(value, "Timezone", 100);
   try {
@@ -906,7 +911,7 @@ function normalizeGuideSectionInput(
     homeId,
     sectionType: input.sectionType,
     title: requiredText(input.title, "Section title", 120),
-    body: requiredText(input.body, "Section body", 5_000),
+    body: guideSectionBody(input.body, input.sectionType),
     displayOrder,
     secretRef,
     createdAt: existing?.createdAt ?? now,
@@ -1109,7 +1114,7 @@ function normalizeSnapshot(value: unknown): GuideSnapshot {
       id: requiredText(section.id, "Published section id", 200),
       sectionType: section.sectionType,
       title: requiredText(section.title, "Published section title", 120),
-      body: requiredText(section.body, "Published section body", 5_000),
+      body: guideSectionBody(section.body, section.sectionType),
       displayOrder,
       secretRef:
         section.secretRef === WIFI_SECRET_NAME && section.sectionType === "wifi"

@@ -8,3 +8,8 @@ dist/
 .data/
 tsconfig.tsbuildinfo
 .env*.local
+.dev.vars
+output/
+tmp/
+# Source photos can contain GPS/EXIF. Import only processed derivatives through Homes.
+AirBNB/

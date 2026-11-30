@@ -210,8 +210,8 @@ const visualZones: Record<string, VisualZone> = {
       "M92.1 0 L100 0 L100 19.9 L99.4 19.8 L97.8 17.2 L96.3 11.9 L96.9 9.4 L98.6 7.5 L99.2 6.2 L99.1 5.4 L97.2 4.7 L94.5 6.8 L93.1 10.9 L92.7 11 L92.9 13 L92.2 15.2 L91.8 15.4 L91.8 16.1 L93.1 18 L89.4 19 L88.5 20.7 L91.1 21.8 L91.7 23.7 L91.4 26.2 L92 26.6 L93.9 22.5 L94.8 21.7 L95.7 21.9 L96.4 24 L97.6 25.7 L97.7 27.6 L97 31.2 L94.6 35.6 L93.9 35.2 L94.4 35.8 L93.8 36 L93.2 37.9 L92.6 37.8 L92.6 39 L91.6 40.8 L90.4 40.8 L89.5 36.2 L88.7 36 L87.7 37.3 L85.8 46.1 L88.4 43.2 L89.3 44.1 L89 45.2 L88.3 45.4 L88.6 46.6 L84.7 54.7 L83.1 56.2 L82.5 55.8 L82.3 57.7 L81.3 59.8 L78.8 61.2 L77 61.4 L76.6 60.4 L79.1 54.3 L80.3 52.3 L84.2 48.6 L84.1 48.1 L83.5 48.1 L81.7 49 L81.2 48.8 L82.8 46.4 L84.1 45.4 L84 44.4 L82.4 41.6 L81.4 38.6 L78.8 38.4 L78.3 37.9 L81 33.4 L82.4 23.4 L83 22.9 L86.2 22.2 L85.5 19.7 L86.6 17.2 L89.9 11.9 L89.5 10.4 Z",
     points: [
       { x: 91.7, y: 29.3, label: "Island Landing / 8K4P2", markerId: "FF-TREE-001", style: "tag" },
-      { x: 87.9, y: 19.7, label: "Narrow Squeeze / 37TZZ", markerId: "FF-TREE-002", style: "tag" },
-      { x: 83.5, y: 48.3, label: "Solo Lounge / F779V", markerId: "FF-TREE-003", style: "tag" }
+      { x: 83.5, y: 48.3, label: "Solo Lounge / 37TZZ", markerId: "FF-TREE-002", style: "tag" },
+      { x: 87.9, y: 19.7, label: "Narrow Squeeze / F779V", markerId: "FF-TREE-003", style: "tag" }
     ],
     tone: "#0f6d8a"
   },

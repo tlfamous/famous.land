@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AdminSignOutButton } from "@/components/AdminSignOutButton";
 import { adminNavLinks, isAdminNavActive } from "@/lib/adminRoutes";
 
 export function AdminSideNav() {
@@ -19,6 +20,7 @@ export function AdminSideNav() {
             </Link>
           );
         })}
+        <AdminSignOutButton className="admin-sign-out-button" />
       </nav>
     </aside>
   );

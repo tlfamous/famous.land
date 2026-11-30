@@ -105,12 +105,12 @@ export const landMapZones: LandMapZone[] = [
     slug: "on-the-water",
     parcels: [
       "1 - Island Landing / 8K4P2",
-      "2 - Narrow Squeeze / 37TZZ",
-      "3 - Solo Lounge / F779V"
+      "2 - Solo Lounge / 37TZZ",
+      "3 - Narrow Squeeze / F779V"
     ],
     acres: null,
     acreageLabel: "water-access tags",
-    note: "Three assigned water-access tag locations: Island Landing on the small island south of M10-0-47, Narrow Squeeze on M10-0-45, and Solo Lounge at the north/east peninsula tip of M12-0-28.",
+    note: "Three assigned water-access tag locations: Island Landing on the small island south of M10-0-47, Solo Lounge on M10-0-45, and Narrow Squeeze at the north/east peninsula tip of M12-0-28.",
     unitSingular: "tag",
     unitPlural: "tags"
   },

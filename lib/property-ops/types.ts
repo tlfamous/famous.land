@@ -111,7 +111,14 @@ export type HomeLockEvent = {
   metadata?: Record<string, string | number | boolean | null>;
 };
 
-export type HomeActivitySource = "seam" | "eero" | "mopeka" | "econet" | "system";
+export type HomeActivitySource =
+  | "seam"
+  | "eero"
+  | "mopeka"
+  | "econet"
+  | "cielo"
+  | "dreo"
+  | "system";
 export type HomeActivityEvent = {
   id: string;
   homeId: string;
@@ -143,7 +150,7 @@ export type HomeNetworkIntegration = {
   updatedAt: string;
 };
 
-export type HomeIntegrationProvider = "mopeka" | "econet";
+export type HomeIntegrationProvider = "mopeka" | "econet" | "cielo" | "dreo";
 export type HomeIntegrationStatus =
   | "verification_pending"
   | "connected"

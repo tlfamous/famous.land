@@ -3,8 +3,12 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import {
+  getHomePhotography,
+  guideIncludesPhotography,
+  toRenderedGuidePhotos
+} from "@/lib/homePhotography";
 import type {
-  AirbnbListingCaptureInput,
   GuideSectionInput,
   GuidePreview,
   HomeActivityEvent,
@@ -51,18 +55,25 @@ export function HomesManager({
     () => buildLockTimeline(initialView.activityEvents, initialView.home.timezone),
     [initialView.home.timezone, initialView.activityEvents]
   );
+  const bundledPhotos = useMemo(
+    () => toRenderedGuidePhotos(getHomePhotography(initialView.home.id)),
+    [initialView.home.id]
+  );
 
   const previewGuide = useMemo<RenderedGuide>(
     () => ({
       publicName: initialView.home.publicName,
       slug: initialView.home.slug || "draft-guide",
       publishedAt: initialView.publishedGuide?.publishedAt,
-      media: initialGuidePreview.media.map((media) => ({
-        id: media.id,
-        title: media.title,
-        altText: media.altText,
-        src: `/api/homes/media/${encodeURIComponent(media.id)}/file`
-      })),
+      media: guideIncludesPhotography(initialView.home.publicName, initialView.home.slug) ? [
+        ...bundledPhotos,
+        ...initialGuidePreview.media.map((media) => ({
+          id: media.id,
+          title: media.title,
+          altText: media.altText,
+          src: `/api/homes/media/${encodeURIComponent(media.id)}/file`
+        }))
+      ] : [],
       sections: sections.map((section) => ({
         id: section.id,
         type: section.sectionType,
@@ -74,7 +85,7 @@ export function HomesManager({
         )?.wifi
       }))
     }),
-    [initialGuidePreview.media, initialGuidePreview.sections, initialView.home.publicName, initialView.home.slug, initialView.publishedGuide, sections]
+    [bundledPhotos, initialGuidePreview.media, initialGuidePreview.sections, initialView.home.publicName, initialView.home.slug, initialView.publishedGuide, sections]
   );
 
   const canonicalUrl = initialView.home.slug
@@ -175,7 +186,6 @@ export function HomesManager({
       <nav className={styles.sectionNav} aria-label="Home management sections">
         <a href="#instructions">Instructions</a>
         <a href="#activity">Activity</a>
-        <a href="#airbnb">Airbnb</a>
       </nav>
 
       <section className={styles.managerSection} id="instructions">
@@ -363,7 +373,10 @@ export function HomesManager({
                           className={`${styles.lockEventIcon} ${
                             event.source === "eero"
                               ? styles.lockEvent_network
-                              : event.source === "mopeka" || event.source === "econet"
+                              : event.source === "mopeka" ||
+                                  event.source === "econet" ||
+                                  event.source === "cielo" ||
+                                  event.source === "dreo"
                                 ? styles.lockEvent_equipment
                                 : styles[`lockEvent_${event.eventType.replaceAll(".", "_")}`] ?? ""
                           }`}
@@ -386,79 +399,8 @@ export function HomesManager({
           )}
         </div>
       </section>
-
-      <section className={styles.managerSection} id="airbnb">
-        <SectionHeading
-          eyebrow="Read-only owner reference"
-          title="Airbnb Listing details"
-          copy="A compact snapshot of the listing details saved for this home."
-        />
-        <AirbnbCaptureForm initialView={initialView} mutate={mutate} pending={pending} />
-      </section>
     </div>
   );
-
-}
-
-function AirbnbCaptureForm({ initialView, mutate, pending }: {
-  initialView: HomeManagementView;
-  pending: string | null;
-  mutate: <T>(key: string, url: string, init: RequestInit, success: string) => Promise<T | undefined>;
-}) {
-  const capture = initialView.airbnbCapture;
-  const refreshedAt = capture?.capturedAt;
-  return (
-    <>
-      <div className={styles.publishBar}>
-        <div>
-          <strong>Listing refresh</strong>
-          <span>{refreshedAt ? `Last refreshed ${formatDateTime(refreshedAt)}` : "No listing details have been refreshed yet."}</span>
-        </div>
-        <button
-          className={styles.publishButton}
-          disabled={pending !== null || !capture}
-          onClick={() => {
-            if (!capture) return;
-            mutate(
-              "airbnb-capture",
-              `/api/homes/${initialView.home.id}/airbnb-capture`,
-              { method: "POST", body: JSON.stringify(toAirbnbCaptureInput(capture)) },
-              "Airbnb listing details refreshed."
-            );
-          }}
-          title={capture ? "Reconfirms the saved listing snapshot. It does not sign in to or change Airbnb." : "Capture listing details before refreshing."}
-          type="button"
-        >
-          {pending === "airbnb-capture" ? "Refreshing…" : "Refresh"}
-        </button>
-      </div>
-      {capture ? (
-        <div className={styles.metadataGrid}>
-          <article>
-            <h3>{capture.listingTitle}</h3>
-            <p>{capture.location || "Location not captured"}</p>
-            <a href={capture.sourceUrl} rel="noreferrer" target="_blank">Open Airbnb listing editor</a>
-          </article>
-          <article>
-            <h3>Last captured</h3>
-            <p>{formatDateTime(capture.capturedAt)}</p>
-            <p>{capture.propertySummary || "No property summary captured"}</p>
-          </article>
-          <article>
-            <h3>Guest-facing settings</h3>
-            <p>{[capture.availabilitySummary, capture.bookingSettings, capture.cancellationPolicy].filter(Boolean).join(" · ") || "Not captured"}</p>
-          </article>
-        </div>
-      ) : (
-        <EmptyState title="No Airbnb details yet" copy="Listing details will appear here after the first refresh." />
-      )}
-    </>
-  );
-}
-
-function toAirbnbCaptureInput(capture: NonNullable<HomeManagementView["airbnbCapture"]>) {
-  const { id: _id, homeId: _homeId, capturedAt: _capturedAt, capturedBySessionId: _capturedBySessionId, ...input } = capture;
-  return input as AirbnbListingCaptureInput;
 }
 
 type MetadataAction = {
@@ -601,7 +543,12 @@ function formatDateTime(value: string) {
 }
 
 function isCompleteGuide(sections: GuideSectionInput[]) {
-  if (sections.some((section) => !section.title.trim() || !section.body.trim())) return false;
+  if (
+    sections.some(
+      (section) =>
+        !section.title.trim() || (section.sectionType !== "wifi" && !section.body.trim())
+    )
+  ) return false;
   const present = new Set(sections.map((section) => section.sectionType));
   if (requiredGuideTypes.some((type) => !present.has(type))) return false;
   if (sections.filter((section) => section.sectionType === "checkout").length < 2) return false;

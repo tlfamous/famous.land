@@ -1,11 +1,15 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
+import { authorizeAdminRequest } from "@/lib/adminAuth";
 import { updateMarkerFieldNote } from "@/lib/db";
 import { markers } from "@/lib/markers";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
+  const auth = await authorizeAdminRequest(request, { mutation: true });
+  if (!auth.ok) return auth.response;
+
   const body = (await request.json().catch(() => null)) as
     | {
         marker_id?: string;

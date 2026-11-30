@@ -12,7 +12,7 @@ export async function GET(request: Request) {
 
   return new Response(getLaunchStatusText(), {
     headers: {
-      "Cache-Control": "public, max-age=300",
+      "Cache-Control": "private, no-store",
       "Content-Type": "text/plain; charset=utf-8"
     }
   });

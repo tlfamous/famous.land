@@ -122,7 +122,10 @@ export function HomeAlertInbox({ initialAlerts }: { initialAlerts: PortfolioHome
 }
 
 function providerLabel(provider: PortfolioHomeAlert["provider"]) {
-  return provider === "mopeka" ? "Mopeka" : "EcoNet";
+  if (provider === "mopeka") return "Tank Check";
+  if (provider === "econet") return "EcoNet";
+  if (provider === "cielo") return "Cielo";
+  return "Dreo";
 }
 
 function formatDateTime(value: string) {

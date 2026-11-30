@@ -65,6 +65,7 @@ export {
 export {
   acknowledgeHomeAlert,
   connectHomeIntegration,
+  controlDreoHomeHeater,
   disconnectHomeIntegration,
   getHomeIntegration,
   listCurrentHomeEquipmentReadings,
@@ -72,16 +73,21 @@ export {
   listHomeIntegrations,
   listPortfolioHomeAlerts,
   selectHomeIntegrationDevice,
+  selectHomeIntegrationDevices,
   syncAllHomeIntegrations,
   syncHomeIntegration
 } from "./equipment-monitoring";
 export {
+  controlDreoHeater,
   isHomeIntegrationProvider,
+  normalizeCieloReading,
+  normalizeDreoReading,
   normalizeEcoNetReading,
   normalizeMopekaReading,
   ProviderAuthenticationError,
   ProviderRequestError,
   type HomeIntegrationCredentials,
+  type DreoHeaterControl,
   type NormalizedEquipmentReading,
   type ReadOnlyHomeProvider
 } from "./equipment-providers";

@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { getScanReport } from "@/lib/db";
+import { TOTAL_MARKERS } from "@/lib/game";
 import { zones } from "@/lib/markers";
 import { ZoneScanCountMap } from "@/components/InteractiveLandMap";
 import { ReportFilters } from "@/components/ReportFilters";
@@ -17,10 +18,25 @@ const easternDateTimeFormatter = new Intl.DateTimeFormat("en-US", {
 
 export async function AdminReports({ filters }: { filters?: ScanReportFilterInput }) {
   const report = await getScanReport(filters);
-  const maxTimelineCount = Math.max(1, ...report.timeline.map((bucket) => bucket.count));
-  const chartMax = niceChartMax(maxTimelineCount);
-  const chartTicks = [chartMax, Math.round(chartMax / 2), 0];
-  const filterSummary = formatFilterSummary(report.filters);
+  const cumulativeTimeline = report.timeline.reduce<Array<(typeof report.timeline)[number] & { cumulative_count: number }>>(
+    (buckets, bucket) => {
+      const priorCount = buckets.at(-1)?.cumulative_count ?? 0;
+      buckets.push({ ...bucket, cumulative_count: priorCount + bucket.count });
+      return buckets;
+    },
+    []
+  );
+  const chartMax = niceChartMax(Math.max(1, ...cumulativeTimeline.map((bucket) => bucket.cumulative_count)));
+  const chartPoints = cumulativeTimeline.map((bucket, index) => {
+    const pointBottom = Math.max(12, (bucket.cumulative_count / chartMax) * 76 + 12);
+
+    return {
+      ...bucket,
+      pointBottom,
+      x: ((index + 0.5) / cumulativeTimeline.length) * 100,
+      y: 100 - pointBottom
+    };
+  });
   const zoneCountMap = new Map(report.zone_counts.map((zoneCount) => [zoneCount.zone, zoneCount.count]));
   const markerCountMap = Object.fromEntries(
     report.marker_counts.map((markerCount) => [markerCount.marker_id, markerCount.count])
@@ -39,11 +55,9 @@ export async function AdminReports({ filters }: { filters?: ScanReportFilterInpu
         zoneOptions={report.zone_options}
         filters={report.filters}
         playerOptions={report.player_options}
-        summary={filterSummary}
       />
 
       <section className="report-stat-grid" aria-label="Game scan rollups">
-        <ReportStat label="Total scans" value={report.total_scans} detail="All scan events logged" />
         <ReportStat label="Unique players" value={report.unique_phones} detail="Unique players seen" />
         <ReportStat
           label="Identified players"
@@ -62,41 +76,35 @@ export async function AdminReports({ filters }: { filters?: ScanReportFilterInpu
         <div className="split report-section-head">
           <div>
             <p className="eyebrow">Timeline</p>
-            <h2>{timelineUnitLabel(report.filters.unit)} scan volume</h2>
+            <h2>Scans</h2>
           </div>
-          <span>{report.timeline_label}</span>
         </div>
         <div className="scan-chart">
-          <div className="scan-chart-axis" aria-hidden="true">
-            {chartTicks.map((tick) => (
-              <span key={tick}>{tick}</span>
-            ))}
-          </div>
           <div className="scan-chart-plot">
-            <div className="scan-chart-grid" aria-hidden="true">
-              {chartTicks.map((tick) => (
-                <span key={tick} />
-              ))}
-            </div>
+            <svg aria-hidden="true" className="scan-timeline-line" preserveAspectRatio="none" viewBox="0 0 100 100">
+              <polyline points={chartPoints.map((point) => `${point.x},${point.y}`).join(" ")} />
+            </svg>
             <div
               className="scan-timeline"
               aria-label={`${timelineUnitLabel(report.filters.unit)} scan timeline, ${report.timeline_label}`}
             >
-              {report.timeline.map((bucket) => {
-                const height =
-                  bucket.count === 0 ? 2 : Math.max(8, (bucket.count / chartMax) * 100);
-
+              {chartPoints.map((bucket) => {
                 return (
                   <div
                     className="scan-timeline-bucket"
                     key={bucket.start_date}
-                    title={`${bucket.start_date} to ${bucket.end_date}: ${bucket.count} scans`}
+                    title={`${bucket.start_date} to ${bucket.end_date}: ${bucket.cumulative_count} scans total`}
                   >
-                    <span className="scan-timeline-value">{bucket.count || ""}</span>
                     <span
-                      aria-label={`${bucket.label}: ${bucket.count} scans`}
-                      className="scan-timeline-bar"
-                      style={{ "--bar-height": `${height}%` } as CSSProperties}
+                      className="scan-timeline-value"
+                      style={{ bottom: `calc(${bucket.pointBottom}% + 12px)` } as CSSProperties}
+                    >
+                      {bucket.cumulative_count}
+                    </span>
+                    <span
+                      aria-label={`${bucket.label}: ${bucket.cumulative_count} scans total`}
+                      className="scan-timeline-point"
+                      style={{ bottom: `${bucket.pointBottom}%` } as CSSProperties}
                     />
                     <small>{bucket.label}</small>
                   </div>
@@ -123,6 +131,81 @@ export async function AdminReports({ filters }: { filters?: ScanReportFilterInpu
             );
           })}
         </section>
+      </section>
+
+      <section className="card report-leaderboard-card">
+        <div className="split report-section-head">
+          <div>
+            <p className="eyebrow">Players</p>
+            <h2>Leaderboard</h2>
+          </div>
+          <span>Top {Math.min(report.leaderboard.length, 10)}</span>
+        </div>
+        <div className="report-table-wrap">
+          <table className="report-table report-leaderboard-table">
+            <thead>
+              <tr>
+                <th>Scans</th>
+                <th>Progress</th>
+                <th>Email ID</th>
+                <th>Phone ID</th>
+              </tr>
+            </thead>
+            <tbody>
+              {report.leaderboard.length ? (
+                report.leaderboard.slice(0, 10).map((player) => (
+                  <tr key={player.player_id}>
+                    <td>{formatCount(player.scan_count)}</td>
+                    <td>
+                      <details className="leaderboard-progress">
+                        <summary>
+                          <strong>{player.marker_count}/{TOTAL_MARKERS}</strong>
+                          <span>View markers</span>
+                        </summary>
+                        <ul aria-label={`Markers scanned by ${player.email_id ?? player.player_id}`}>
+                          {player.scanned_markers.length ? (
+                            player.scanned_markers.map((marker) => (
+                              <li key={marker.marker_id}>
+                                <strong>{marker.marker_name}</strong>
+                                <span>{marker.zone} · {marker.short_code}</span>
+                              </li>
+                            ))
+                          ) : (
+                            <li>No game markers scanned yet.</li>
+                          )}
+                        </ul>
+                      </details>
+                    </td>
+                    <td>
+                      {player.email_id ? (
+                        <code title={player.email_id}>{player.email_id}</code>
+                      ) : (
+                        "UNKNOWN"
+                      )}
+                    </td>
+                    <td>
+                      {player.contact_player_id ? (
+                        <a
+                          className="report-player-id-link"
+                          href={buildPlayerContactHref(player.contact_player_id)}
+                          title={`Edit player ${player.player_id}`}
+                        >
+                          <code title={player.player_id}>{shortPhoneId(player.player_id)}</code>
+                        </a>
+                      ) : (
+                        <code title={player.player_id}>{shortPhoneId(player.player_id)}</code>
+                      )}
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={4}>No player scans for these filters yet.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section className="card report-log-card">
@@ -163,8 +246,12 @@ export async function AdminReports({ filters }: { filters?: ScanReportFilterInpu
                     </td>
                     <td>{scan.zone}</td>
                     <td>
-                      <span className={scan.is_test ? "scan-type test" : "scan-type real"}>
-                        {scan.is_test ? "Test" : "Real"}
+                      <span
+                        className={
+                          scan.is_test ? "scan-type test" : scan.is_promo ? "scan-type promo" : "scan-type real"
+                        }
+                      >
+                        {scan.is_test ? "Test" : scan.is_promo ? "Promo" : "Real"}
                       </span>
                     </td>
                     <td>
@@ -209,12 +296,46 @@ export async function AdminReports({ filters }: { filters?: ScanReportFilterInpu
           </nav>
         ) : null}
       </section>
+
+      <section className="card report-promo-card">
+        <div className="split report-section-head">
+          <div>
+            <p className="eyebrow">Promotion</p>
+            <h2>Promotional markers</h2>
+          </div>
+          <span>{formatCount(report.promotion_counts.reduce((total, promo) => total + promo.scan_count, 0))} scans</span>
+        </div>
+        <div className="report-table-wrap">
+          <table className="report-table">
+            <thead>
+              <tr>
+                <th>Marker</th>
+                <th>Location</th>
+                <th>Scans</th>
+                <th>Unique players</th>
+              </tr>
+            </thead>
+            <tbody>
+              {report.promotion_counts.map((promo) => (
+                <tr key={promo.promo_id}>
+                  <td>
+                    <strong>{promo.promo_code}</strong>
+                  </td>
+                  <td>{promo.label}</td>
+                  <td>{formatCount(promo.scan_count)}</td>
+                  <td>{formatCount(promo.unique_players)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   );
 }
 
 function buildPlayerContactHref(playerId: string) {
-  return `/admin/players?player=${encodeURIComponent(playerId)}#player-profile`;
+  return `/quest/admin/players/${encodeURIComponent(playerId)}`;
 }
 
 function PaginationLink({
@@ -304,51 +425,7 @@ function buildLogPageHref(filters: ScanReportFilters, page: number) {
   }
 
   const query = params.toString();
-  return query ? `/admin?${query}` : "/admin";
-}
-
-function formatFilterSummary(filters: ScanReportFilters) {
-  return [
-    `${formatDateInput(filters.start_date)} to ${formatDateInput(filters.end_date)}`,
-    timelineUnitLabel(filters.unit),
-    selectedFilterSummary(filters.zones, "All zones", "zones"),
-    selectedFilterSummary(playerFilterLabels(filters), "All players", "players"),
-    filters.include_tests ? "Test scans included" : "Test scans hidden"
-  ].join(" · ");
-}
-
-function playerFilterLabels(filters: ScanReportFilters) {
-  if (filters.player_emails.length) {
-    return filters.player_emails.map((value) => value === "unknown" ? "Unknown" : value);
-  }
-
-  return filters.player_ids.map(shortPhoneId);
-}
-
-function selectedFilterSummary(values: string[], emptyLabel: string, pluralLabel: string) {
-  if (values.length === 0) {
-    return emptyLabel;
-  }
-
-  if (values.length === 1) {
-    return values[0];
-  }
-
-  return `${values.length} ${pluralLabel}`;
-}
-
-function formatDateInput(value: string) {
-  const [year, month, day] = value.split("-").map(Number);
-  if (!year || !month || !day) {
-    return value;
-  }
-
-  return new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC"
-  }).format(new Date(Date.UTC(year, month - 1, day)));
+  return query ? `/quest/admin?${query}` : "/quest/admin";
 }
 
 function timelineUnitLabel(unit: ScanTimelineUnit) {

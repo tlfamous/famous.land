@@ -330,6 +330,8 @@ export function normalizeAdminNextPath(value: string | null | undefined, fallbac
     const allowed =
       path === "/quest/admin" ||
       path.startsWith("/quest/admin/") ||
+      path === "/alex" ||
+      path.startsWith("/alex/") ||
       path === "/test" ||
       path.startsWith("/test/") ||
       path === "/maps" ||

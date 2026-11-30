@@ -6,7 +6,7 @@ export const SEEDED_HOMES: Home[] = [
   {
     id: "home_lh1",
     lhCode: "LH1",
-    publicName: "Lake House 1",
+    publicName: "26 Sunny Cove",
     rentalState: "unconfigured",
     isPublic: false,
     timezone: "America/New_York",
@@ -144,8 +144,16 @@ export const PINE_EDEN_GUIDE_SECTIONS: GuideSection[] = [
       "- Hometown Diner — about 4 min — classic diner breakfast and lunch\n" +
       "- Phoenix Smokehouse — about 7 min — barbecue and takeout near the Rindge Walmart\n" +
       "- The Grove at Woodbound Inn — about 9 min — brunch, lunch, and dinner in Rindge\n" +
-      "- Dublin Road Taproom & Eatery — about 14 min — pub fare, comfort food, and rotating draft beers in Jaffrey",
+      "- Dublin Road Taproom & Eatery — about 14 min — pub fare, comfort food, and rotating draft beers in Jaffrey\n" +
+      "- Koi Asian Cuisine & Lounge — about 15 min — Asian cuisine and takeout",
     105
+  ),
+  pineEdenSection(
+    "lh2_septic_alarm",
+    "help",
+    "What if the septic alarm goes off?",
+    "If the septic alarm goes off, you will hear a buzzing sound from the utility room. Turn the alarm sound off at the septic alarm box and notify the host before you depart. Don't be concerned—the alarm goes off at 80% capacity, leaving another week or two of capacity.",
+    107
   ),
   pineEdenSection(
     "lh2_checkout_laundry",
@@ -230,7 +238,7 @@ export const MONOMONAC_GUIDE_SECTIONS: GuideSection[] = [
     homeId: "home_lh3",
     sectionType: "wifi",
     title: "Wi-Fi",
-    body: "The current network name and password appear here and on the printed house sheet.",
+    body: "",
     secretRef: "wifi_credentials",
     displayOrder: 40,
     createdAt: SEED_TIMESTAMP,
@@ -241,7 +249,7 @@ export const MONOMONAC_GUIDE_SECTIONS: GuideSection[] = [
     homeId: "home_lh3",
     sectionType: "waste",
     title: "Trash and recycling",
-    body: "There are two trash bins in the kitchen island: one for trash and one for bottles and cans. An overflow trash bin is outside.",
+    body: "There are two trash bins in the kitchen island: one for trash and one for bottles and cans. An overflow trash bin is outside on the lean-to at the back of the house.",
     displayOrder: 60,
     createdAt: SEED_TIMESTAMP,
     updatedAt: SEED_TIMESTAMP
@@ -274,7 +282,7 @@ export const MONOMONAC_GUIDE_SECTIONS: GuideSection[] = [
     sectionType: "lake_safety",
     title: "Lake safety",
     body:
-      "The cottage includes a private beach, dock, kayaks, and rowboat. Use the lake and watercraft safely, and follow applicable boating and swimming rules.",
+      "The cottage includes a private beach, dock, kayaks, and rowboat, as well as life vests. Use the lake safely, and follow applicable boating and swimming rules.",
     displayOrder: 90,
     createdAt: SEED_TIMESTAMP,
     updatedAt: SEED_TIMESTAMP
@@ -295,7 +303,7 @@ export const MONOMONAC_GUIDE_SECTIONS: GuideSection[] = [
     homeId: "home_lh3",
     sectionType: "checkout",
     title: "Checkout: towels",
-    body: "Leave the bedding in place. Gather used towels and put them in the laundry.",
+    body: "Leave the bedding in place. Gather used towels and put them in the laundry basket in the bedroom.",
     displayOrder: 110,
     createdAt: SEED_TIMESTAMP,
     updatedAt: SEED_TIMESTAMP
@@ -307,6 +315,27 @@ export const MONOMONAC_GUIDE_SECTIONS: GuideSection[] = [
     title: "Checkout: dishes",
     body: "Clean any remaining dishes and place them in the drying rack.",
     displayOrder: 120,
+    createdAt: SEED_TIMESTAMP,
+    updatedAt: SEED_TIMESTAMP
+  },
+  {
+    id: "lh3_fire_pit",
+    homeId: "home_lh3",
+    sectionType: "fire_pit",
+    title: "Can I use the fire pit?",
+    body: "Feel free to use the fire pit. Split wood is available near the parking area.",
+    displayOrder: 100,
+    createdAt: SEED_TIMESTAMP,
+    updatedAt: SEED_TIMESTAMP
+  },
+  {
+    id: "lh3_septic_alarm",
+    homeId: "home_lh3",
+    sectionType: "help",
+    title: "What if the septic alarm goes off?",
+    body:
+      "If the septic alarm goes off, you will hear a buzzing sound from the utility room. Turn off the Alarm breaker and notify the host before you depart. Don't be concerned—the alarm goes off at 80% capacity, leaving another week or two of capacity.",
+    displayOrder: 105,
     createdAt: SEED_TIMESTAMP,
     updatedAt: SEED_TIMESTAMP
   }

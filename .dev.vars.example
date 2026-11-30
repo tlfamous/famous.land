@@ -1,0 +1,10 @@
+# Copy to .dev.vars for local Cloudflare previews. Never commit the real values.
+FAMOUS_LAND_ADMIN_PASSWORD=replace-with-the-shared-admin-password
+FAMOUS_LAND_AUTH_VERSION=1
+HOMES_DATA_KEY=replace-with-a-long-random-data-encryption-key
+SEAM_API_KEY=replace-with-your-seam-production-api-key
+SEAM_WEBHOOK_SECRET=replace-with-the-svix-webhook-secret
+HOMES_EERO_CRON_SECRET=replace-with-a-long-random-cron-secret
+NEXT_PUBLIC_SITE_URL=http://localhost:8787
+ALEX_HERMES_URL=http://localhost:8788
+ALEX_HERMES_TOKEN=replace-with-a-long-random-server-token

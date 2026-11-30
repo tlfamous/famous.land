@@ -7,23 +7,14 @@ type ReportFiltersProps = {
   zoneOptions: string[];
   filters: ScanReportFilters;
   playerOptions: ScanReportPlayerOption[];
-  summary: string;
 };
 
 export function ReportFilters({
   zoneOptions,
   filters,
-  playerOptions,
-  summary
+  playerOptions
 }: ReportFiltersProps) {
   const [expanded, setExpanded] = useState(false);
-  const summaryItems = [
-    { label: "Date range", value: `${formatDateInput(filters.start_date)} to ${formatDateInput(filters.end_date)}` },
-    { label: "Grouping", value: timelineUnitLabel(filters.unit) },
-    { label: "Zone", value: selectedSummary(filters.zones, "All zones", "zones") },
-    { label: "Player", value: selectedSummary(filters.player_emails.map(playerEmailLabel), "All players", "players") },
-    { label: "Scan type", value: filters.include_tests ? "Test scans included" : "Test scans hidden" }
-  ];
   const selectedZones = new Set(filters.zones);
   const selectedPlayers = new Set(filters.player_emails);
 
@@ -34,18 +25,6 @@ export function ReportFilters({
   return (
     <section className="report-filter-card" aria-label="Dashboard filters">
       <div className="report-filter-summary">
-        <div>
-          <span>Filters</span>
-          <strong className="sr-only">{summary}</strong>
-          <div className="report-filter-chip-row" aria-hidden="true">
-            {summaryItems.map((item) => (
-              <span className="report-filter-chip" key={item.label}>
-                <b>{item.label}</b>
-                {item.value}
-              </span>
-            ))}
-          </div>
-        </div>
         <button
           aria-controls="dashboard-filter-form"
           aria-expanded={expanded}
@@ -53,12 +32,13 @@ export function ReportFilters({
           type="button"
           onClick={() => setExpanded((current) => !current)}
         >
-          {expanded ? "Hide filters" : "Edit filters"}
+          <span aria-hidden="true" className="filter-toggle-button-icon" />
+          {expanded ? "Hide filters" : "Filters"}
         </button>
       </div>
 
       {expanded ? (
-        <form className="report-filter-form" action="/admin" id="dashboard-filter-form" method="get">
+        <form className="report-filter-form" action="/quest/admin" id="dashboard-filter-form" method="get">
           <label>
             <span>Start date</span>
             <input name="start_date" type="date" defaultValue={filters.start_date} />
@@ -105,7 +85,7 @@ export function ReportFilters({
             <button className="button primary compact-button" type="submit">
               Apply filters
             </button>
-            <a className="button secondary compact-button" href="/admin">
+            <a className="button secondary compact-button" href="/quest/admin">
               Reset
             </a>
           </div>
@@ -159,22 +139,6 @@ function MultiSelectFilter({
   );
 }
 
-function selectedSummary(values: string[], emptyLabel: string, pluralLabel: string) {
-  if (values.length === 0) {
-    return emptyLabel;
-  }
-
-  if (values.length === 1) {
-    return values[0];
-  }
-
-  return `${values.length} ${pluralLabel}`;
-}
-
-function playerEmailLabel(value: string) {
-  return value === "unknown" ? "Unknown" : value;
-}
-
 function timelineUnitLabel(unit: ScanTimelineUnit) {
   if (unit === "day") {
     return "Daily";
@@ -185,18 +149,4 @@ function timelineUnitLabel(unit: ScanTimelineUnit) {
   }
 
   return "Weekly";
-}
-
-function formatDateInput(value: string) {
-  const [year, month, day] = value.split("-").map(Number);
-  if (!year || !month || !day) {
-    return value;
-  }
-
-  return new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC"
-  }).format(new Date(Date.UTC(year, month - 1, day)));
 }

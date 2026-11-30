@@ -1,29 +1,35 @@
 export const adminNavLinks = [
-  { href: "/admin", label: "Dashboard" },
-  { href: "/admin/game", label: "Game" },
+  { href: "/quest/admin", label: "Dashboard" },
+  { href: "/homes", label: "Homes" },
+  { href: "/quest/admin/game", label: "Game" },
   { href: "/test", label: "Test" },
   { href: "/maps", label: "Land" },
-  { href: "/admin/players", label: "Players" },
-  { href: "/admin/messages", label: "Messages" },
-  { href: "/admin/backlog", label: "Feature Backlog" }
+  { href: "/quest/admin/players", label: "Players" },
+  { href: "/quest/admin/messages", label: "Messages" },
+  { href: "/quest/admin/backlog", label: "Feature Backlog" }
 ];
 
-const adminPathPrefixes = ["/admin", "/test", "/maps"];
+const adminPathPrefixes = ["/quest/admin", "/admin", "/test", "/maps"];
 
 export function isAdminPath(pathname: string) {
-  return adminPathPrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+  const isHomesWorkspace = pathname === "/homes" || pathname.startsWith("/homes/manage/");
+
+  return (
+    isHomesWorkspace ||
+    adminPathPrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))
+  );
 }
 
 export function isAdminNavActive(pathname: string, href: string) {
-  if (href === "/admin") {
+  if (href === "/quest/admin") {
     return pathname === href;
   }
 
-  if (href === "/admin/game" && pathname.startsWith("/admin/design")) {
+  if (href === "/quest/admin/game" && pathname.startsWith("/quest/admin/design")) {
     return true;
   }
 
-  if (href === "/admin/messages" && pathname.startsWith("/admin/recovery")) {
+  if (href === "/quest/admin/messages" && pathname.startsWith("/quest/admin/recovery")) {
     return true;
   }
 

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
+import echoThreadPodcastImage from "./assets/echo-thread-podcast.jpg";
 import heroImage from "./assets/july-4-hero.png";
 import lakeHouse1Image from "./assets/lake-house-1.jpeg";
 import lakeHouse2ExteriorFrontImage from "./assets/lake-house-2-exterior-front.jpeg";
@@ -42,7 +43,25 @@ const sponsorAds = [
   {
     actions: [
       {
-        href: "/",
+        href: "https://lilyroo.com",
+        label: "Visit LilyRoo.com"
+      }
+    ],
+    ariaLabel: "Lily Roo Analog Myth and livestream announcement",
+    body: "Lily Roo's new release arrives with the Jasper Fields livestream podcast, featured now on LilyRoo.com.",
+    headline: "Analog Myth is live",
+    image: {
+      alt: "Lily Roo livestream and album announcement artwork.",
+      src: echoThreadPodcastImage
+    },
+    label: "Lily Roo",
+    tag: "Livestream now",
+    variant: "podcast"
+  },
+  {
+    actions: [
+      {
+        href: "/quest",
         label: "Play the Quest"
       }
     ],
@@ -50,7 +69,7 @@ const sponsorAds = [
     body: "Scan the trail markers, track your progress, and unlock the Famous Land summer challenge.",
     headline: "Famous.land Quest",
     label: "Land Quest",
-    tag: "Quest active",
+    tag: "Next challenge",
     variant: "game-on"
   }
 ] as const;
@@ -216,9 +235,26 @@ export function July2026App({ selectedGuestSlug }: July2026AppProps) {
   const isViewingBoundGuest = Boolean(selectedGuest && boundGuest?.slug === selectedGuest.slug);
   const selectedGuestNeedsHostAssignment = selectedGuest?.house === "Pending";
   const isAdminPreview = serverBindingStatus === "admin-preview";
-  const selectedSponsorAd: SponsorAd = sponsorAds[0];
-  const sponsorFeatureVariantClass = styles.sponsorFeatureGameOn;
-  const sponsorCopyVariantClass = styles.sponsorGameOnCopy;
+  const [selectedSponsorAdIndex, setSelectedSponsorAdIndex] = useState(0);
+  const selectedSponsorAd: SponsorAd = sponsorAds[selectedSponsorAdIndex] ?? sponsorAds[0];
+  const sponsorFeatureVariantClass =
+    selectedSponsorAd.variant === "podcast" ? styles.sponsorFeaturePodcast : styles.sponsorFeatureGameOn;
+  const sponsorCopyVariantClass =
+    selectedSponsorAd.variant === "podcast" ? styles.sponsorPodcastCopy : styles.sponsorGameOnCopy;
+
+  useEffect(() => {
+    if (sponsorAds.length < 2) {
+      return;
+    }
+
+    const rotationTimer = window.setInterval(() => {
+      setSelectedSponsorAdIndex((currentIndex) => (currentIndex + 1) % sponsorAds.length);
+    }, 30000);
+
+    return () => {
+      window.clearInterval(rotationTimer);
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -353,44 +389,6 @@ export function July2026App({ selectedGuestSlug }: July2026AppProps) {
 
   return (
     <div className={`${styles.app} july-2026-app`}>
-      <section
-        className={`${styles.sponsorBillboard} ${styles.sponsorBillboardOpen}`}
-        aria-label={selectedSponsorAd.ariaLabel}
-        style={{
-          opacity: 1,
-          transform: "translate(-50%, 0)",
-          transition: "none"
-        }}
-      >
-        <div className={`${styles.sponsorFeature} ${sponsorFeatureVariantClass}`}>
-          <span className={styles.adLabel}>{selectedSponsorAd.label}</span>
-          <div className={styles.sponsorQuestArtwork} aria-hidden="true">
-            <span className={styles.sponsorQuestSun} />
-            <span className={styles.sponsorQuestTrail} />
-            <span className={`${styles.sponsorQuestMarker} ${styles.sponsorQuestMarkerOne}`} />
-            <span className={`${styles.sponsorQuestMarker} ${styles.sponsorQuestMarkerTwo}`} />
-            <span className={`${styles.sponsorQuestMarker} ${styles.sponsorQuestMarkerThree}`} />
-          </div>
-          <div className={`${styles.sponsorCopy} ${sponsorCopyVariantClass}`}>
-            <span>{selectedSponsorAd.tag}</span>
-            <h2>{selectedSponsorAd.headline}</h2>
-            <p>{selectedSponsorAd.body}</p>
-            <div className={styles.sponsorCtas}>
-              {selectedSponsorAd.actions.map((action) => (
-                <a
-                  href={action.href}
-                  key={action.href}
-                  target={action.href.startsWith("/") ? undefined : "_blank"}
-                  rel={action.href.startsWith("/") ? undefined : "noreferrer"}
-                >
-                  {action.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className={styles.hero} id="top">
         <Image
           src={heroImage}
@@ -419,6 +417,50 @@ export function July2026App({ selectedGuestSlug }: July2026AppProps) {
             <span>Brunch</span>
             <strong>Sun 10 AM</strong>
           </div>
+        </div>
+      </section>
+
+      <section className={styles.sponsorBand} aria-label={selectedSponsorAd.ariaLabel}>
+        <div className={styles.sponsorHeader}>
+          <span>Event Sponsor</span>
+        </div>
+        <div className={styles.adRail}>
+          <article className={`${styles.sponsorFeature} ${sponsorFeatureVariantClass}`}>
+            <span className={styles.adLabel}>{selectedSponsorAd.label}</span>
+            {selectedSponsorAd.variant === "podcast" ? (
+              <Image
+                src={selectedSponsorAd.image.src}
+                alt={selectedSponsorAd.image.alt}
+                className={`${styles.sponsorArtwork} ${styles.sponsorArtworkPodcast}`}
+                sizes="132px"
+              />
+            ) : (
+              <div className={styles.sponsorQuestArtwork} aria-hidden="true">
+                <span className={styles.sponsorQuestSun} />
+                <span className={styles.sponsorQuestTrail} />
+                <span className={`${styles.sponsorQuestMarker} ${styles.sponsorQuestMarkerOne}`} />
+                <span className={`${styles.sponsorQuestMarker} ${styles.sponsorQuestMarkerTwo}`} />
+                <span className={`${styles.sponsorQuestMarker} ${styles.sponsorQuestMarkerThree}`} />
+              </div>
+            )}
+            <div className={`${styles.sponsorCopy} ${sponsorCopyVariantClass}`}>
+              <span>{selectedSponsorAd.tag}</span>
+              <h2>{selectedSponsorAd.headline}</h2>
+              <p>{selectedSponsorAd.body}</p>
+            </div>
+            <div className={styles.sponsorCtas}>
+              {selectedSponsorAd.actions.map((action) => (
+                <a
+                  href={action.href}
+                  key={action.href}
+                  target={action.href.startsWith("/") ? undefined : "_blank"}
+                  rel={action.href.startsWith("/") ? undefined : "noreferrer"}
+                >
+                  {action.label}
+                </a>
+              ))}
+            </div>
+          </article>
         </div>
       </section>
 

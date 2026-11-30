@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AdminShell } from "@/components/AdminShell";
 import { InteractiveLandMap } from "@/components/InteractiveLandMap";
+import { requireAdminPage } from "@/lib/adminAuth";
 import {
   landMapZones,
   landParcels,
@@ -28,7 +29,9 @@ const inventoryDisplay = (zone: LandMapZone) => {
   return zone.tagCount ? `${zone.tagCount} tags / ${parcelLabel}` : parcelLabel;
 };
 
-export default function MapsPage() {
+export default async function MapsPage() {
+  await requireAdminPage("/maps");
+
   return (
     <AdminShell>
       <div className="stack maps-page">
@@ -40,7 +43,7 @@ export default function MapsPage() {
           a rough reference, but the survey and ANR split drive the land layer.
         </p>
         <div className="button-row">
-          <Link className="button primary" href="/admin">
+          <Link className="button primary" href="/quest/admin">
             Back to admin
           </Link>
           <Link className="button secondary" href="/test">

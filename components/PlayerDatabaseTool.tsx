@@ -253,7 +253,7 @@ export function PlayerDatabaseTool({
             <Link
               aria-current={activeTab === tab.value ? "page" : undefined}
               className={`player-contact-tab${activeTab === tab.value ? " active" : ""}`}
-              href={tab.value === "all" ? "/admin/players" : `/admin/players?contact=${tab.value}`}
+              href={tab.value === "all" ? "/quest/admin/players" : `/quest/admin/players?contact=${tab.value}`}
               key={tab.value}
             >
               <span>{tab.label}</span>

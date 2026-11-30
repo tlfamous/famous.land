@@ -40,6 +40,18 @@
   text-decoration: none;
 }
 
+button.backLink {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .guestLinksSection {
   width: min(100%, 1540px);
   overflow: hidden;

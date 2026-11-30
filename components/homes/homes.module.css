@@ -337,6 +337,41 @@
   gap: 22px;
 }
 
+.homeCardPhoto {
+  position: relative;
+  min-height: 180px;
+  margin: -24px -24px 0;
+  overflow: hidden;
+  border-radius: 22px 22px 0 0;
+  background: #dfe7e1;
+  aspect-ratio: 16 / 9;
+}
+
+.homeCardPhoto img {
+  object-fit: cover;
+}
+
+.homeCardPhoto :global(.airbnb-listing-badge) {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 1;
+  display: inline-flex;
+  width: 128px;
+  height: 55px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(24, 47, 42, 0.12);
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.96);
+  background-image: url("/assets/airbnb-logo.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 110px 45px;
+  box-shadow: 0 6px 18px rgba(24, 47, 42, 0.2);
+  backdrop-filter: blur(6px);
+}
+
 .homeCardTopline,
 .homeCardActions {
   display: flex;
@@ -1198,6 +1233,32 @@
   text-transform: uppercase;
 }
 
+.tankCheckBrand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.16em;
+  white-space: nowrap;
+}
+
+.tankCheckBrand svg {
+  width: 1.02em;
+  height: 1.02em;
+  overflow: visible;
+  transform: translateY(0.14em);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 .equipmentState {
   flex: 0 0 auto;
   padding: 6px 9px;
@@ -1272,6 +1333,133 @@
   font-weight: 800;
   overflow-wrap: anywhere;
   text-align: right;
+}
+
+.dreoControls {
+  display: grid;
+  gap: 9px;
+  padding: 13px;
+  border: 1px solid rgba(36, 72, 63, 0.15);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.dreoControls > strong {
+  color: #19332c;
+  font-size: 0.8rem;
+}
+
+.dreoControls > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dreoControls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #52655d;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.dreoControls input {
+  width: 56px;
+  min-height: 34px;
+  padding: 5px 7px;
+  color: #19332c;
+  border: 1px solid rgba(36, 72, 63, 0.25);
+  border-radius: 7px;
+  background: #fff;
+  font: inherit;
+}
+
+.dreoControls small {
+  color: #718077;
+  font-size: 0.7rem;
+  line-height: 1.35;
+}
+
+.equipmentWaiting {
+  margin: 0;
+  padding: 12px;
+  color: #68756e;
+  border: 1px dashed rgba(24, 47, 42, 0.2);
+  border-radius: 10px;
+  font-size: 0.8rem;
+}
+
+.cieloZoneGrid {
+  display: grid;
+  gap: 10px;
+}
+
+.cieloZone {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid rgba(24, 47, 42, 0.12);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.cieloZone > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cieloZone > header strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cieloZone > header span {
+  flex: 0 0 auto;
+  padding: 4px 7px;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 900;
+}
+
+.cieloOnline {
+  color: #15533a;
+  background: #d9efe1;
+}
+
+.cieloOffline {
+  color: #74470e;
+  background: #ffedc7;
+}
+
+.cieloZone dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.cieloZone dl div {
+  min-width: 0;
+}
+
+.cieloZone dt {
+  color: #77817c;
+  font-size: 0.62rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.cieloZone dd {
+  min-width: 0;
+  margin: 2px 0 0;
+  font-size: 0.76rem;
+  font-weight: 850;
+  overflow-wrap: anywhere;
+  text-transform: capitalize;
 }
 
 .equipmentAlertSummary,
@@ -1351,6 +1539,53 @@
   font-size: 0.82rem;
 }
 
+.providerSelect {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.equipmentConnectForm .providerSelect select {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  padding-right: 42px;
+  color: transparent;
+  cursor: pointer;
+}
+
+.equipmentConnectForm .providerSelect select:disabled {
+  cursor: wait;
+}
+
+.equipmentConnectForm .providerSelect option {
+  color: #19332c;
+}
+
+.providerSelectValue {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 11px;
+  color: #19332c;
+  font-size: 0.82rem;
+  font-weight: 850;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.providerSelectCaret {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: 12px;
+  width: 15px;
+  height: 15px;
+  color: #19332c;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
 .deviceChooser {
   display: grid;
   gap: 10px;
@@ -1377,9 +1612,28 @@
   background: #fff;
 }
 
+.deviceChoice input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  accent-color: #2f5951;
+}
+
 .deviceChoice span {
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+.deviceChoice span strong,
+.deviceChoice span small {
+  display: block;
+}
+
+.deviceChoice span small {
+  margin-top: 3px;
+  color: #718077;
+  font-size: 0.72rem;
+  font-weight: 700;
 }
 
 .textButton {

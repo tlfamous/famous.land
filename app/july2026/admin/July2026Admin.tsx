@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AdminSignOutButton } from "@/components/AdminSignOutButton";
 import styles from "./admin.module.css";
 import { getGuestSmsPacket, guestAssignments } from "../data";
 
@@ -66,9 +67,12 @@ export function July2026Admin() {
       <div className={styles.adminPage}>
         <header className={styles.adminHeader}>
           <h1>July 4th, 2026 Admin</h1>
-          <a className={styles.backLink} href="/july2026">
-            Guest experience
-          </a>
+          <div className={styles.headerActions}>
+            <a className={styles.backLink} href="/july2026">
+              Guest experience
+            </a>
+            <AdminSignOutButton className={styles.backLink} />
+          </div>
         </header>
 
         <section className={styles.guestLinksSection} id="guest-links" aria-label="Guest List">

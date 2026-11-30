@@ -13,14 +13,14 @@ test("low propane opens below 30 percent and resolves at 35 percent", () => {
   assert.equal(isLowPropaneAlertActive(35, true), false);
 });
 
-test("Mopeka source freshness uses a six-hour boundary", () => {
-  const observedAt = "2026-07-26T13:00:00.000Z";
+test("Mopeka source freshness alerts only after more than 24 hours", () => {
+  const observedAt = "2026-07-26T20:00:00.000Z";
   assert.equal(
-    isMopekaSourceStale(observedAt, "2026-07-26T07:00:00.000Z"),
+    isMopekaSourceStale(observedAt, "2026-07-25T20:00:00.000Z"),
     false
   );
   assert.equal(
-    isMopekaSourceStale(observedAt, "2026-07-26T06:59:59.000Z"),
+    isMopekaSourceStale(observedAt, "2026-07-25T19:59:59.000Z"),
     true
   );
   assert.equal(isMopekaSourceStale(observedAt, undefined), true);

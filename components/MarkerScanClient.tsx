@@ -8,6 +8,7 @@ import { ProgressBar } from "@/components/ProgressBar";
 import { getZoneQuestStatuses, TOTAL_MARKERS, uniqueFoundIds } from "@/lib/game";
 import {
   addLocalScannedMarker,
+  getOrCreateDeviceId,
   getOrCreatePlayerId,
   hasSavedProgress,
   incrementLocalMarkerVisit
@@ -32,6 +33,7 @@ export function MarkerScanClient({ marker }: { marker: Marker }) {
   useEffect(() => {
     let cancelled = false;
     const playerId = getOrCreatePlayerId();
+    const deviceId = getOrCreateDeviceId();
     const isTestScan =
       new URLSearchParams(window.location.search).get("scan_source") === TESTER_SCAN_SOURCE;
     setIsTestMode(isTestScan);
@@ -43,6 +45,7 @@ export function MarkerScanClient({ marker }: { marker: Marker }) {
       },
       body: JSON.stringify({
         player_id: playerId,
+        device_id: deviceId,
         marker_id: marker.marker_id,
         is_test: isTestScan
       })

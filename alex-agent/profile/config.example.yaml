@@ -1,0 +1,16 @@
+terminal:
+  cwd: ${ALEX_WORKSPACE_ROOT}
+  home_mode: profile
+
+display:
+  busy_input_mode: queue
+
+skills:
+  external_dirs:
+    - ${ALEX_APPROVED_SKILLS_DIR}
+
+agent:
+  max_turns: 50
+
+memory:
+  enabled: true

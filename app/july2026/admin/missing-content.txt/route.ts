@@ -10,7 +10,7 @@ export async function GET(request: Request) {
 
   return new Response(getLaunchCompletionRequestText(), {
     headers: {
-      "cache-control": "public, max-age=3600",
+      "cache-control": "private, no-store",
       "content-disposition": 'attachment; filename="famous-land-july-2026-missing-content.txt"',
       "content-type": "text/plain; charset=utf-8"
     }

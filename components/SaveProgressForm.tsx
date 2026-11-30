@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import {
   getLocalScannedMarkers,
+  getOrCreateDeviceId,
   getOrCreatePlayerId,
   markProgressSaved
 } from "@/lib/localPlayer";
@@ -31,6 +32,7 @@ export function SaveProgressForm() {
     setRecoveryCode("");
 
     const playerId = getOrCreatePlayerId();
+    const deviceId = getOrCreateDeviceId();
     const markerIds = getLocalScannedMarkers();
 
     const response = await fetch("/api/save-progress", {
@@ -40,6 +42,7 @@ export function SaveProgressForm() {
       },
       body: JSON.stringify({
         player_id: playerId,
+        device_id: deviceId,
         email,
         marker_ids: markerIds
       })

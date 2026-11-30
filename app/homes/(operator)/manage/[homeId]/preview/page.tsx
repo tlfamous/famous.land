@@ -2,6 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GuideRenderer } from "@/components/homes/GuideRenderer";
 import styles from "@/components/homes/homes.module.css";
+import {
+  getHomePhotography,
+  guideIncludesPhotography,
+  toRenderedGuidePhotos
+} from "@/lib/homePhotography";
 import { getGuidePreview } from "@/lib/property-ops";
 
 type PreviewPageProps = { params: Promise<{ homeId: string }> };
@@ -19,12 +24,15 @@ export default async function PreviewPage({ params }: PreviewPageProps) {
         guide={{
           publicName: guide.publicName,
           slug,
-          media: guide.media.map((media) => ({
-            id: media.id,
-            title: media.title,
-            altText: media.altText,
-            src: `/api/homes/media/${encodeURIComponent(media.id)}/file`
-          })),
+          media: guideIncludesPhotography(guide.publicName, guide.slug) ? [
+            ...toRenderedGuidePhotos(getHomePhotography(homeId)),
+            ...guide.media.map((media) => ({
+              id: media.id,
+              title: media.title,
+              altText: media.altText,
+              src: `/api/homes/media/${encodeURIComponent(media.id)}/file`
+            }))
+          ] : [],
           sections: guide.sections.map((section) => ({
             id: section.id,
             type: section.sectionType,

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AdminShell } from "@/components/AdminShell";
 import { TestPhone } from "@/components/TestPhone";
+import { requireAdminPage } from "@/lib/adminAuth";
 import { getMarkersWithFieldNotes } from "@/lib/db";
 import { markerRoute, markers } from "@/lib/markers";
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function TestPage() {
+  await requireAdminPage("/test");
   const testMarkers = (await getMarkersWithFieldNotes(markers))
     .slice()
     .sort((a, b) => a.order - b.order)

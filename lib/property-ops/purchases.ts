@@ -95,7 +95,7 @@ function optionalCents(value: number | undefined, field: string): number | undef
   return requiredCents(value, field);
 }
 
-function purchaseFromRow(row: PurchaseRow): HomePurchase {
+export function purchaseFromRow(row: PurchaseRow): HomePurchase {
   return {
     id: row.id,
     ...(row.home_id ? { homeId: row.home_id } : {}),
@@ -154,7 +154,7 @@ function auditStatement(d1: HomesD1, event: HomeAuditEvent) {
     );
 }
 
-function normalizePurchase(input: HomePurchaseInput, existing?: HomePurchase): HomePurchase {
+export function normalizePurchase(input: HomePurchaseInput, existing?: HomePurchase): HomePurchase {
   if (!PURCHASE_CATEGORIES.includes(input.category)) throw new Error("Invalid purchase category.");
   const now = new Date().toISOString();
   return {

@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
+import { authorizeAdminRequest } from "@/lib/adminAuth";
 import { generateRecoverySmsCopy } from "@/lib/db";
 
 export const runtime = "nodejs";
 
 export async function POST(request: NextRequest) {
+  const auth = await authorizeAdminRequest(request, { mutation: true });
+  if (!auth.ok) return auth.response;
+
   const body = (await request.json().catch(() => null)) as
     | {
         player_id?: string;

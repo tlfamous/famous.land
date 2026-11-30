@@ -10,7 +10,8 @@ export function Header() {
   const pathname = usePathname();
   const [isTesterMode, setIsTesterMode] = useState(false);
   const isAdminSection = isAdminPath(pathname);
-  const brandHref = isAdminSection ? "https://famous.land/admin" : "/";
+  const isSignInPage = pathname === "/sign-in" || pathname.endsWith("/sign-in");
+  const brandHref = isAdminSection ? "https://famous.land/quest/admin" : "/";
   const navLabel = "Main navigation";
   const navLinks = [
     { href: "/safety", label: "Safety", pathname: "/safety" },
@@ -36,7 +37,7 @@ export function Header() {
           {isAdminSection ? <small>Admin</small> : null}
         </span>
       </Link>
-      {!isAdminSection ? (
+      {!isAdminSection && !isSignInPage ? (
         <nav aria-label={navLabel}>
           {navLinks.map((link) => (
             <Link

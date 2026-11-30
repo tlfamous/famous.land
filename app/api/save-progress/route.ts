@@ -7,7 +7,7 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: NextRequest) {
   const body = (await request.json().catch(() => null)) as
-    | { player_id?: string; email?: string; marker_ids?: string[] }
+    | { player_id?: string; device_id?: string; email?: string; marker_ids?: string[] }
     | null;
 
   if (!body?.player_id || !body.email) {
@@ -23,6 +23,7 @@ export async function POST(request: NextRequest) {
 
   const result = await saveProgress({
     player_id: body.player_id,
+    device_id: body.device_id,
     email: body.email,
     marker_ids: body.marker_ids ?? [],
     user_agent: request.headers.get("user-agent") ?? undefined

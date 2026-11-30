@@ -6,7 +6,6 @@ export function HomePageHeadlineForm({ headline }: { headline: string }) {
       <div>
         <p className="eyebrow">Home page</p>
         <h2>Headline message</h2>
-        <p>Appears above the cow icon on the Famous Land home page when the game is off.</p>
       </div>
       <form action={updateHomePageHeadline}>
         <label htmlFor="home-page-headline">Message</label>

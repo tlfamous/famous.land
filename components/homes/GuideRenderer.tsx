@@ -210,14 +210,19 @@ function isLockSection(section: RenderedGuideSection) {
 function isFaqOnlySection(section: RenderedGuideSection) {
   return (
     section.type === "bathroom" ||
-    (section.type === "water" && /^can i bring my boat and use the dock\?$/i.test(section.title))
+    /^can i bring my boat and use the dock\?$/i.test(section.title) ||
+    /^can i use the fire pit\?$/i.test(section.title) ||
+    /^what if the septic alarm goes off\?$/i.test(section.title)
   );
 }
 
 function makeFaqs(sections: RenderedGuideSection[]) {
   const selected = sections.filter(isFaqOnlySection);
   return selected.map((section) => ({
-    question: section.type === "bathroom" ? "How does the outdoor shower work?" : section.title,
+    question:
+      section.type === "bathroom" && !/^what if the septic alarm goes off\?$/i.test(section.title)
+        ? "How does the outdoor shower work?"
+        : section.title,
     body: section.body,
     wifi: section.wifi
   }));
@@ -230,7 +235,7 @@ function GuideBody({ body }: { body: string }) {
     .filter(Boolean);
 
   if (blocks.length === 0) {
-    return <p className={styles.emptyGuideSection}>Add instructions before publishing.</p>;
+    return null;
   }
 
   return blocks.map((block, index) => {

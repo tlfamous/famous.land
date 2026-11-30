@@ -128,6 +128,13 @@ type ScanReportLeaderboardRow = {
   email_id?: string;
   contact_player_id?: string;
   scan_count: number;
+  marker_count: number;
+  scanned_markers: Array<{
+    marker_id: string;
+    marker_name: string;
+    short_code: string;
+    zone: string;
+  }>;
 };
 
 type ScanTimelineBucket = {
@@ -267,6 +274,11 @@ export type PlayerReport = {
   players_with_email: number;
   players_with_phone: number;
   players: PlayerReportRow[];
+};
+
+export type PlayerProfileReport = {
+  player: PlayerReportRow;
+  marker_counts: { marker_id: string; count: number }[];
 };
 
 export type MessageAdminReport = PlayerReport & {
@@ -957,7 +969,9 @@ export async function getScanReport(inputFilters: ScanReportFilterInput = {}): P
     leaderboard: buildScanLeaderboard(
       filteredEvents,
       playerEmailById,
-      playerIdByIdentity
+      playerIdByIdentity,
+      events,
+      markerById
     ),
     log_total: logTotal,
     log_page: logPage,
@@ -989,9 +1003,23 @@ export async function getScanReport(inputFilters: ScanReportFilterInput = {}): P
 function buildScanLeaderboard(
   events: ScanEventRecord[],
   playerEmailById: Map<string, string>,
-  playerIdByIdentity: Map<string, string>
+  playerIdByIdentity: Map<string, string>,
+  allEvents: ScanEventRecord[],
+  markerById: Map<string, (typeof markers)[number]>
 ) {
   const players = new Map<string, ScanReportLeaderboardRow>();
+  const markersByPlayer = new Map<string, Set<string>>();
+
+  for (const event of allEvents) {
+    if (event.is_test || !event.progress_eligible || !markerById.has(event.marker_id)) {
+      continue;
+    }
+
+    const playerId = reportPlayerId(event);
+    const markerIds = markersByPlayer.get(playerId) ?? new Set<string>();
+    markerIds.add(event.marker_id);
+    markersByPlayer.set(playerId, markerIds);
+  }
 
   for (const event of events) {
     const playerId = reportPlayerId(event);
@@ -1010,8 +1038,23 @@ function buildScanLeaderboard(
       player_id: playerId,
       email_id: emailId,
       contact_player_id: contactPlayerId,
-      scan_count: 1
+      scan_count: 1,
+      marker_count: 0,
+      scanned_markers: []
     });
+  }
+
+  for (const player of players.values()) {
+    const markerIds = markersByPlayer.get(player.player_id) ?? new Set<string>();
+    player.scanned_markers = markers
+      .filter((marker) => markerIds.has(marker.marker_id))
+      .map((marker) => ({
+        marker_id: marker.marker_id,
+        marker_name: marker.marker_name,
+        short_code: marker.short_code,
+        zone: marker.zone
+      }));
+    player.marker_count = player.scanned_markers.length;
   }
 
   return Array.from(players.values()).sort(
@@ -1231,6 +1274,34 @@ export async function getMessageAdminReport(): Promise<MessageAdminReport> {
     ...playerReport,
     message_events: messageEvents,
     audit_events: auditEvents
+  };
+}
+
+export async function getPlayerProfileReport(playerId: string): Promise<PlayerProfileReport | undefined> {
+  const [playerReport, events] = await Promise.all([getPlayerReport(), getScanEvents()]);
+  const player = playerReport.players.find((candidate) => candidate.player_id === playerId);
+
+  if (!player) {
+    return undefined;
+  }
+
+  const markerCounts = new Map(markers.map((marker) => [marker.marker_id, 0]));
+  for (const event of events) {
+    if (event.is_test || reportPlayerId(event) !== playerId) {
+      continue;
+    }
+
+    if (markerCounts.has(event.marker_id)) {
+      markerCounts.set(event.marker_id, (markerCounts.get(event.marker_id) ?? 0) + 1);
+    }
+  }
+
+  return {
+    player,
+    marker_counts: markers.map((marker) => ({
+      marker_id: marker.marker_id,
+      count: markerCounts.get(marker.marker_id) ?? 0
+    }))
   };
 }
 

@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
 import { GameUnavailablePage } from "@/components/GameUnavailablePage";
 import { MarkerScanClient } from "@/components/MarkerScanClient";
+import { PromoMarkerLanding } from "@/components/PromoMarkerLanding";
 import { getGameAvailability, getHomePageHeadline, getMarkerWithFieldNote } from "@/lib/db";
 import { getMarkerByToken, markers } from "@/lib/markers";
+import { getPromoMarkerByToken } from "@/lib/promoMarkers";
 import { isTesterScanSource } from "@/lib/testerMode";
 
 export const dynamic = "force-dynamic";
@@ -23,7 +25,12 @@ export default async function MarkerByCodePage({
 }) {
   const { code } = await params;
   const query = (await searchParams) ?? {};
+  const promo = getPromoMarkerByToken(code);
   const baseMarker = getMarkerByToken(code);
+
+  if (promo) {
+    return <PromoMarkerLanding promo={promo} />;
+  }
 
   if (!baseMarker) {
     notFound();
