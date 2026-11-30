@@ -420,7 +420,7 @@ export function July2026App({ selectedGuestSlug }: July2026AppProps) {
         </div>
       </section>
 
-      <section className={styles.sponsorBand} aria-label={selectedSponsorAd.ariaLabel}>
+      <section className={styles.sponsorBand} id="sponsor" aria-label={selectedSponsorAd.ariaLabel}>
         <div className={styles.sponsorHeader}>
           <span>Event Sponsor</span>
         </div>
@@ -918,6 +918,19 @@ export function July2026App({ selectedGuestSlug }: July2026AppProps) {
       </section>
 
       <footer className={styles.footer}>
+        <span>July 2026 sponsors</span>
+        <a href="https://open.spotify.com/album/5TBsbgE68DTPlAFsPsLEhi" target="_blank" rel="noreferrer">
+          Spotify debut
+        </a>
+        <a href="https://www.lilyroo.com/" target="_blank" rel="noreferrer">
+          Lily Roo site
+        </a>
+        <a href="https://letmepromptthatforyou.net/" target="_blank" rel="noreferrer">
+          LetMePromptThatForYou.net
+        </a>
+        <a href="https://www.youtube.com/watch?v=f6Vf0YJLzyo" target="_blank" rel="noreferrer">
+          Echo Thread
+        </a>
         <a href={hostSmsHref}>Contact Host</a>
       </footer>
     </div>
