@@ -1,0 +1,41 @@
+services:
+  hermes:
+    image: nousresearch/hermes-agent:latest
+    command: ["hermes", "-p", "alex", "gateway", "run"]
+    restart: unless-stopped
+    environment:
+      API_SERVER_ENABLED: "true"
+      API_SERVER_HOST: "0.0.0.0"
+      API_SERVER_KEY: "${ALEX_HERMES_API_KEY}"
+      OPENROUTER_API_KEY: "${OPENROUTER_API_KEY}"
+    volumes:
+      - alex-hermes-data:/opt/data
+      - ./profile/SOUL.md:/opt/data/profiles/alex/SOUL.md:ro
+      - ./profile/skills/approved:/opt/data/profiles/alex/skills:ro
+    networks: [alex-private]
+
+  approval-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.gateway
+    restart: unless-stopped
+    environment:
+      ALEX_GATEWAY_TOKEN: "${ALEX_GATEWAY_TOKEN}"
+      ALEX_HERMES_API_URL: "http://hermes:8642"
+      ALEX_HERMES_API_KEY: "${ALEX_HERMES_API_KEY}"
+      ALEX_APPROVED_SKILLS_WRITE_DIR: "/opt/alex-approved"
+    volumes:
+      - alex-web-state:/opt/alex-state
+      - ./profile/skills/approved:/opt/alex-approved
+    ports:
+      - "127.0.0.1:8788:8788"
+    depends_on: [hermes]
+    networks: [alex-private]
+
+networks:
+  alex-private:
+    driver: bridge
+
+volumes:
+  alex-hermes-data:
+  alex-web-state:

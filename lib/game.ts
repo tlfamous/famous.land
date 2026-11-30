@@ -5,39 +5,41 @@ export const TOTAL_MARKERS = markers.length;
 
 export const ZONE_QUEST_ORDER: Zone[] = ["Lakeview", "No Wake", "Treetop", "Hillside"];
 
+const activeMarkerIds = new Set(markers.map((marker) => marker.marker_id));
+
 const zoneQuestDefinitions: Record<Zone, ZoneQuest> = {
   Lakeview: {
     id: "lakeview-quest",
     zone: "Lakeview",
-    title: "Lakeview Quest",
+    title: "Lakeview",
     zoneLabel: "Lakeview Zone",
     description: "Complete every Lakeview Zone marker."
   },
   "No Wake": {
     id: "no-wake-quest",
     zone: "No Wake",
-    title: "No Wake Quest",
+    title: "No Wake",
     zoneLabel: "No Wake Zone",
     description: "Complete every No Wake Zone marker."
   },
   Treetop: {
     id: "treetop-quest",
     zone: "Treetop",
-    title: "Treetop Quest",
+    title: "Treetop",
     zoneLabel: "Treetop Zone",
     description: "Complete every Treetop Zone marker."
   },
   Hillside: {
     id: "hillside-quest",
     zone: "Hillside",
-    title: "Hillside Quest",
+    title: "Hillside",
     zoneLabel: "Hillside Zone",
     description: "Complete every Hillside Zone marker."
   }
 };
 
 export function uniqueFoundIds(foundIds: string[]): string[] {
-  return Array.from(new Set(foundIds.filter(Boolean)));
+  return Array.from(new Set(foundIds.filter((markerId) => activeMarkerIds.has(markerId))));
 }
 
 export function getFoundMarkers(foundIds: string[]): Marker[] {

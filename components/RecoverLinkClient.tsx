@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { applyRecoveredProgress } from "@/lib/localPlayer";
+import { applyRecoveredProgress, getOrCreateDeviceId } from "@/lib/localPlayer";
 
 type RecoveryStatus = "checking" | "desktop" | "recovering" | "recovered" | "error";
 
@@ -37,7 +37,11 @@ export function RecoverLinkClient({ recoveryCode }: { recoveryCode: string }) {
       setMessage("Recovering your quest progress on this phone...");
 
       const response = await fetch(`/api/recover/${encodeURIComponent(recoveryCode)}`, {
-        method: "POST"
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ device_id: getOrCreateDeviceId() })
       });
       const data = (await response.json().catch(() => null)) as RecoveryResponse | null;
 

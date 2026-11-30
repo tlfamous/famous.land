@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
+import echoThreadPodcastImage from "./assets/echo-thread-podcast.jpg";
 import heroImage from "./assets/july-4-hero.png";
 import lakeHouse1Image from "./assets/lake-house-1.jpeg";
 import lakeHouse2ExteriorFrontImage from "./assets/lake-house-2-exterior-front.jpeg";
@@ -9,9 +10,10 @@ import lakeHouse2ExteriorSideImage from "./assets/lake-house-2-exterior-side.jpe
 import lakeHouse2KitchenImage from "./assets/lake-house-2-kitchen.jpeg";
 import lakeHouse2LivingRoomImage from "./assets/lake-house-2-living-room.jpeg";
 import lakeHouse3Image from "./assets/lake-house-3.jpeg";
-import echoThreadPodcastImage from "./assets/echo-thread-podcast.jpg";
-import lilyRooCoverImage from "./assets/lily-roo-i-learned-cover.jpg";
-import lmptfyCowBannerImage from "./assets/lmptfy-cow-banner.png";
+import kayakOneImage from "./assets/non-motor-kayaks-1.png";
+import kayakTwoImage from "./assets/non-motor-kayaks-2.png";
+import pedalBoatsImage from "./assets/non-motor-pedal-boats.png";
+import walkerBayImage from "./assets/non-motor-walker-bay.webp";
 import canAmQuadImage from "./assets/vehicle-can-am-quad.png";
 import laconicVehicleImage from "./assets/vehicle-laconic-switch.png";
 import laikaVehicleImage from "./assets/vehicle-laika-trixx.png";
@@ -26,6 +28,7 @@ import {
   itineraryHighlights,
   lakeUseRules,
   motorizedVehicles,
+  nonMotorizedVehicles,
   scheduleItems
 } from "./data";
 import styles from "./july2026.module.css";
@@ -35,50 +38,39 @@ const sunnyCoveMapsHref =
   "https://www.google.com/maps/search/?api=1&query=26%20Sunny%20Cove%20Road%2C%20Winchendon%2C%20MA";
 const sunnyCoveEmbedHref =
   "https://www.google.com/maps?q=26%20Sunny%20Cove%20Road%2C%20Winchendon%2C%20MA&output=embed";
-const lilyRooSiteHref = "https://www.lilyroo.com/";
-const lilyRooSpotifyHref = "https://open.spotify.com/album/5TBsbgE68DTPlAFsPsLEhi";
-const lmptfySiteHref = "https://letmepromptthatforyou.net/";
-const echoThreadYouTubeHref = "https://www.youtube.com/watch?v=f6Vf0YJLzyo";
 
 const sponsorAds = [
   {
-    alt: "Remastered cover art for I Learned It All in Fifteen Seconds by Lily Roo",
-    ariaLabel: "Lily Roo sponsor announcement",
-    body: "Now on Spotify with remastered cover art. Click here for LilyRoo.com.",
-    headline: "Lily Roo: I Learned It All in Fifteen Seconds",
-    href: lilyRooSiteHref,
-    image: lilyRooCoverImage,
-    imageClassName: styles.sponsorArtwork,
-    imageSizes: "(max-width: 720px) 72px, 88px",
-    label: "Paid Sponsor",
-    tag: "Hot new music link!!!",
-    variant: "music"
-  },
-  {
-    alt: "Cartoon cow asking, Do you have relatives still Googling? Try LetMePromptThatForYou.net.",
-    ariaLabel: "LetMePromptThatForYou.net sponsor announcement",
-    body: "Try LetMePromptThatForYou.net.",
-    headline: "Do you have relatives still Googling?",
-    href: lmptfySiteHref,
-    image: lmptfyCowBannerImage,
-    imageClassName: `${styles.sponsorArtwork} ${styles.sponsorArtworkWide}`,
-    imageSizes: "(max-width: 720px) 86px, 112px",
-    label: "Wifi Sponsor",
-    tag: "Ask a better question!!!",
-    variant: "prompt"
-  },
-  {
-    alt: "Echo Thread podcast art for Jasper Fields with headphones and microphone.",
-    ariaLabel: "Echo Thread Podcast sponsor announcement",
-    body: "Echo Thread Podcast from Jasper Fields. Watch on YouTube.",
-    headline: "Echo Thread Podcast",
-    href: echoThreadYouTubeHref,
-    image: echoThreadPodcastImage,
-    imageClassName: `${styles.sponsorArtwork} ${styles.sponsorArtworkPodcast}`,
-    imageSizes: "(max-width: 720px) 86px, 112px",
-    label: "Podcast Sponsor",
-    tag: "Now transmitting!!!",
+    actions: [
+      {
+        href: "https://lilyroo.com",
+        label: "Visit LilyRoo.com"
+      }
+    ],
+    ariaLabel: "Lily Roo Analog Myth and livestream announcement",
+    body: "Lily Roo's new release arrives with the Jasper Fields livestream podcast, featured now on LilyRoo.com.",
+    headline: "Analog Myth is live",
+    image: {
+      alt: "Lily Roo livestream and album announcement artwork.",
+      src: echoThreadPodcastImage
+    },
+    label: "Lily Roo",
+    tag: "Livestream now",
     variant: "podcast"
+  },
+  {
+    actions: [
+      {
+        href: "/quest",
+        label: "Play the Quest"
+      }
+    ],
+    ariaLabel: "Famous Land Quest game on announcement",
+    body: "Scan the trail markers, track your progress, and unlock the Famous Land summer challenge.",
+    headline: "Famous.land Quest",
+    label: "Land Quest",
+    tag: "Next challenge",
+    variant: "game-on"
   }
 ] as const;
 
@@ -89,6 +81,40 @@ function Icon({ path }: { path: string }) {
     <svg aria-hidden="true" className={styles.icon} viewBox="0 0 24 24">
       <path d={path} />
     </svg>
+  );
+}
+
+function ActionIcon({ name }: { name: "meal" | "radio" }) {
+  return (
+    <svg aria-hidden="true" className={styles.actionIcon} viewBox="0 0 24 24">
+      {name === "radio" ? (
+        <>
+          <path d="M9 8 15 3" />
+          <rect x="4" y="8" width="16" height="11" rx="3" />
+          <circle cx="9" cy="13.5" r="1.8" />
+          <path d="M14 12h3" />
+          <path d="M14 15h2" />
+        </>
+      ) : (
+        <>
+          <path d="M7 3v8" />
+          <path d="M4.5 3v5.5A2.5 2.5 0 0 0 7 11v10" />
+          <path d="M9.5 3v5.5A2.5 2.5 0 0 1 7 11" />
+          <path d="M16 3v18" />
+          <path d="M16 3c2.2 1.2 3.5 3.3 3.5 6.1V11H16" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+function CtaIcon({ name }: { name: "house" | "map" | "meal" | "radio" }) {
+  return (
+    <span className={styles.actionIconBadge}>
+      {name === "map" ? <Icon path="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z" /> : null}
+      {name === "house" ? <Icon path="M4 10.5 12 4l8 6.5V21h-6v-6h-4v6H4V10.5Z" /> : null}
+      {name === "meal" || name === "radio" ? <ActionIcon name={name} /> : null}
+    </span>
   );
 }
 
@@ -144,6 +170,25 @@ const vehicleImages = {
   }
 } as const;
 
+const nonMotorizedImages = {
+  "kayaks-1": {
+    alt: "Turquoise Pelican kayak reference for LH3 lake access.",
+    src: kayakOneImage
+  },
+  "kayaks-2": {
+    alt: "Second turquoise Pelican kayak reference for LH3 lake access.",
+    src: kayakTwoImage
+  },
+  "pedal-boats": {
+    alt: "Blue and white pedal boat reference for LH3 lake access.",
+    src: pedalBoatsImage
+  },
+  "walker-bay": {
+    alt: "Walker Bay tender reference for host-guided shoreline use.",
+    src: walkerBayImage
+  }
+} as const;
+
 type July2026AppProps = {
   selectedGuestSlug?: string;
 };
@@ -159,6 +204,7 @@ type BoundGuest = {
 
 type ServerBindingStatus =
   | "idle"
+  | "admin-preview"
   | "local-only"
   | "server-bound"
   | "already-bound"
@@ -170,10 +216,6 @@ export function July2026App({ selectedGuestSlug }: July2026AppProps) {
   const [boundGuest, setBoundGuest] = useState<BoundGuest | null>(null);
   const [lh3VideoReady, setLh3VideoReady] = useState(false);
   const [serverBindingStatus, setServerBindingStatus] = useState<ServerBindingStatus>("idle");
-  const [sponsorAdMounted, setSponsorAdMounted] = useState(false);
-  const [sponsorAdOpen, setSponsorAdOpen] = useState(false);
-  const [sponsorAdDismissed, setSponsorAdDismissed] = useState(false);
-  const [selectedSponsorIndex, setSelectedSponsorIndex] = useState<number | null>(null);
   const selectedGuest = guestAssignments.find((guest) => guest.slug === selectedGuestSlug);
   const selectedGuestHouse =
     selectedGuest?.house && selectedGuest.house !== "Pending"
@@ -192,53 +234,27 @@ export function July2026App({ selectedGuestSlug }: July2026AppProps) {
   );
   const isViewingBoundGuest = Boolean(selectedGuest && boundGuest?.slug === selectedGuest.slug);
   const selectedGuestNeedsHostAssignment = selectedGuest?.house === "Pending";
-  const selectedSponsorAd = selectedSponsorIndex === null ? null : sponsorAds[selectedSponsorIndex];
+  const isAdminPreview = serverBindingStatus === "admin-preview";
+  const [selectedSponsorAdIndex, setSelectedSponsorAdIndex] = useState(0);
+  const selectedSponsorAd: SponsorAd = sponsorAds[selectedSponsorAdIndex] ?? sponsorAds[0];
   const sponsorFeatureVariantClass =
-    selectedSponsorAd?.variant === "prompt"
-      ? styles.sponsorFeaturePrompt
-      : selectedSponsorAd?.variant === "podcast"
-        ? styles.sponsorFeaturePodcast
-        : "";
+    selectedSponsorAd.variant === "podcast" ? styles.sponsorFeaturePodcast : styles.sponsorFeatureGameOn;
   const sponsorCopyVariantClass =
-    selectedSponsorAd?.variant === "prompt"
-      ? styles.sponsorPromptBubble
-      : selectedSponsorAd?.variant === "podcast"
-        ? styles.sponsorPodcastCopy
-        : "";
+    selectedSponsorAd.variant === "podcast" ? styles.sponsorPodcastCopy : styles.sponsorGameOnCopy;
 
   useEffect(() => {
-    let openTimer: number | undefined;
-    const sponsorTimer = window.setTimeout(() => {
-      setSelectedSponsorIndex(Math.floor(Math.random() * sponsorAds.length));
-      setSponsorAdMounted(true);
-      openTimer = window.setTimeout(() => {
-        setSponsorAdOpen(true);
-      }, 40);
-    }, 650);
-
-    return () => {
-      window.clearTimeout(sponsorTimer);
-      if (openTimer) {
-        window.clearTimeout(openTimer);
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!sponsorAdMounted || sponsorAdDismissed) {
+    if (sponsorAds.length < 2) {
       return;
     }
 
-    const cycleTimer = window.setInterval(() => {
-      setSelectedSponsorIndex((currentIndex) =>
-        currentIndex === null ? 0 : (currentIndex + 1) % sponsorAds.length
-      );
-    }, 5000);
+    const rotationTimer = window.setInterval(() => {
+      setSelectedSponsorAdIndex((currentIndex) => (currentIndex + 1) % sponsorAds.length);
+    }, 30000);
 
     return () => {
-      window.clearInterval(cycleTimer);
+      window.clearInterval(rotationTimer);
     };
-  }, [sponsorAdDismissed, sponsorAdMounted]);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -264,6 +280,15 @@ export function July2026App({ selectedGuestSlug }: July2026AppProps) {
     }
 
     try {
+      const searchParams = new URLSearchParams(window.location.search);
+      const isAdminPreviewLink = selectedGuest && searchParams.get("preview") === "admin";
+
+      if (isAdminPreviewLink) {
+        setBoundGuest(null);
+        setServerBindingStatus("admin-preview");
+        return;
+      }
+
       const storedBinding = window.localStorage.getItem(bindingStorageKey);
       const parsedBinding = storedBinding ? (JSON.parse(storedBinding) as BoundGuest) : null;
 
@@ -272,7 +297,6 @@ export function July2026App({ selectedGuestSlug }: July2026AppProps) {
       }
 
       if (selectedGuest) {
-        const searchParams = new URLSearchParams(window.location.search);
         const token = searchParams.get("t") ?? undefined;
 
         if (parsedBinding && parsedBinding.slug !== selectedGuest.slug) {
@@ -365,58 +389,6 @@ export function July2026App({ selectedGuestSlug }: July2026AppProps) {
 
   return (
     <div className={`${styles.app} july-2026-app`}>
-      <nav className={styles.topbar} aria-label="July 2026 event navigation">
-        <div className={styles.navLinks}>
-          <a href="#schedule">Schedule</a>
-          <a href="/july2026/houses">Houses</a>
-          <a href="/july2026/meals">Meals</a>
-          <a href="/july2026/fleet">Fleet</a>
-          <a href="#sponsor">Sponsor</a>
-          <a href={hostSmsHref}>Contact Host</a>
-        </div>
-      </nav>
-
-      {sponsorAdMounted && selectedSponsorAd && !sponsorAdDismissed ? (
-        <section
-          className={`${styles.sponsorBillboard} ${sponsorAdOpen ? styles.sponsorBillboardOpen : ""}`}
-          id="sponsor"
-          aria-label={selectedSponsorAd.ariaLabel}
-        >
-          <a
-            className={`${styles.sponsorFeature} ${sponsorFeatureVariantClass}`}
-            href={selectedSponsorAd.href}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span className={styles.adLabel}>{selectedSponsorAd.label}</span>
-            <Image
-              src={selectedSponsorAd.image}
-              alt={selectedSponsorAd.alt}
-              className={selectedSponsorAd.imageClassName}
-              sizes={selectedSponsorAd.imageSizes}
-            />
-            <div
-              className={`${styles.sponsorCopy} ${sponsorCopyVariantClass}`}
-            >
-              <span>{selectedSponsorAd.tag}</span>
-              <h2>{selectedSponsorAd.headline}</h2>
-              <p>{selectedSponsorAd.body}</p>
-            </div>
-          </a>
-          <button
-            aria-label={`Dismiss ${selectedSponsorAd.ariaLabel}`}
-            className={styles.sponsorDismiss}
-            type="button"
-            onClick={() => {
-              setSponsorAdOpen(false);
-              setSponsorAdDismissed(true);
-            }}
-          >
-            x
-          </button>
-        </section>
-      ) : null}
-
       <section className={styles.hero} id="top">
         <Image
           src={heroImage}
@@ -448,6 +420,50 @@ export function July2026App({ selectedGuestSlug }: July2026AppProps) {
         </div>
       </section>
 
+      <section className={styles.sponsorBand} id="sponsor" aria-label={selectedSponsorAd.ariaLabel}>
+        <div className={styles.sponsorHeader}>
+          <span>Event Sponsor</span>
+        </div>
+        <div className={styles.adRail}>
+          <article className={`${styles.sponsorFeature} ${sponsorFeatureVariantClass}`}>
+            <span className={styles.adLabel}>{selectedSponsorAd.label}</span>
+            {selectedSponsorAd.variant === "podcast" ? (
+              <Image
+                src={selectedSponsorAd.image.src}
+                alt={selectedSponsorAd.image.alt}
+                className={`${styles.sponsorArtwork} ${styles.sponsorArtworkPodcast}`}
+                sizes="132px"
+              />
+            ) : (
+              <div className={styles.sponsorQuestArtwork} aria-hidden="true">
+                <span className={styles.sponsorQuestSun} />
+                <span className={styles.sponsorQuestTrail} />
+                <span className={`${styles.sponsorQuestMarker} ${styles.sponsorQuestMarkerOne}`} />
+                <span className={`${styles.sponsorQuestMarker} ${styles.sponsorQuestMarkerTwo}`} />
+                <span className={`${styles.sponsorQuestMarker} ${styles.sponsorQuestMarkerThree}`} />
+              </div>
+            )}
+            <div className={`${styles.sponsorCopy} ${sponsorCopyVariantClass}`}>
+              <span>{selectedSponsorAd.tag}</span>
+              <h2>{selectedSponsorAd.headline}</h2>
+              <p>{selectedSponsorAd.body}</p>
+            </div>
+            <div className={styles.sponsorCtas}>
+              {selectedSponsorAd.actions.map((action) => (
+                <a
+                  href={action.href}
+                  key={action.href}
+                  target={action.href.startsWith("/") ? undefined : "_blank"}
+                  rel={action.href.startsWith("/") ? undefined : "noreferrer"}
+                >
+                  {action.label}
+                </a>
+              ))}
+            </div>
+          </article>
+        </div>
+      </section>
+
       {selectedGuest ? (
         <section className={styles.guestDesk} id="stay" aria-label="Guest stay details">
           <article className={styles.guestCard}>
@@ -457,17 +473,27 @@ export function July2026App({ selectedGuestSlug }: July2026AppProps) {
               <p>A concise guest view for arrival, room assignment, house context, and host help.</p>
             </div>
 
-              <div className={isViewingBoundGuest && !bindingIsClaimed ? styles.bindingNotice : styles.bindingWarning}>
+              <div
+                className={
+                  (isViewingBoundGuest && !bindingIsClaimed) || isAdminPreview
+                    ? styles.bindingNotice
+                    : styles.bindingWarning
+                }
+              >
                 <div>
                   <strong>
-                    {bindingIsClaimed
+                    {isAdminPreview
+                      ? "Admin preview mode"
+                      : bindingIsClaimed
                       ? "Guest link needs host reset"
                       : isViewingBoundGuest
                         ? "Device check-in active"
                         : "Viewing without rebinding"}
                   </strong>
                   <p>
-                    {bindingIsClaimed
+                    {isAdminPreview
+                      ? "This admin preview does not check in the guest, bind this browser, or update the guest link status."
+                      : bindingIsClaimed
                       ? "This link is already bound or no longer matches the current guest token. Text the host for a fresh link."
                       : isViewingBoundGuest
                       ? `This device is checked in as ${selectedGuest.name}.`
@@ -534,7 +560,6 @@ export function July2026App({ selectedGuestSlug }: July2026AppProps) {
                     ? `Directions to ${selectedGuestHouse.name}`
                     : "Open Lake Area Map"}
                 </a>
-                <a href={`/july2026/guest/${selectedGuest.slug}/qr.svg`}>Show My QR</a>
               </div>
               <div className={styles.personalItinerary}>
                 <div className={styles.personalItineraryHeader}>
@@ -599,7 +624,8 @@ export function July2026App({ selectedGuestSlug }: July2026AppProps) {
               />
             </div>
             <a className={styles.mapButton} href={sunnyCoveMapsHref} target="_blank" rel="noreferrer">
-              Open Google Maps
+              <CtaIcon name="map" />
+              <span>Open Google Maps</span>
             </a>
           </article>
 
@@ -674,7 +700,8 @@ export function July2026App({ selectedGuestSlug }: July2026AppProps) {
                     <small>{house.note}</small>
                     {"mapsUrl" in house && house.mapsUrl ? (
                       <a className={styles.houseMapLink} href={house.mapsUrl} target="_blank" rel="noreferrer">
-                        {house.mapLabel}
+                        <CtaIcon name="map" />
+                        <span>{house.mapLabel}</span>
                       </a>
                     ) : (
                       <span className={styles.houseMapPending}>{house.mapLabel}</span>
@@ -684,7 +711,8 @@ export function July2026App({ selectedGuestSlug }: July2026AppProps) {
               })}
             </div>
             <a className={styles.mapButton} href="/july2026/houses">
-              Open House Directory
+              <CtaIcon name="house" />
+              <span>Open House Directory</span>
             </a>
           </article>
         </div>
@@ -740,6 +768,64 @@ export function July2026App({ selectedGuestSlug }: July2026AppProps) {
               })}
             </div>
           </article>
+        </div>
+
+        <div className={styles.fourthStack}>
+          <article className={styles.panel} id="non-motorized-fleet">
+            <div className={styles.panelHeader}>
+              <Icon path="M4 18.5c2.5 0 2.5-1.5 5-1.5s2.5 1.5 5 1.5 2.5-1.5 5-1.5v2c-2.5 0-2.5 1.5-5 1.5s-2.5-1.5-5-1.5-2.5 1.5-5 1.5v-2Zm2-5.5 3.2-6.8 3.1 5.4 1.8-2.8L20 16H4l2-3Zm3.4-2.7L7.8 14h3.9L9.4 10.3Z" />
+              <h2>Non-Motorized Fleet</h2>
+            </div>
+            <div className={styles.nonMotorizedList}>
+              {nonMotorizedVehicles.map((vehicle) => {
+                const vehicleImage = nonMotorizedImages[vehicle.image as keyof typeof nonMotorizedImages];
+                const gallery = "gallery" in vehicle ? vehicle.gallery ?? [] : [];
+
+                return (
+                  <section className={styles.nonMotorizedCard} key={vehicle.name}>
+                    <Image
+                      src={vehicleImage.src}
+                      alt={vehicleImage.alt}
+                      className={styles.nonMotorizedImage}
+                      sizes="(max-width: 1080px) 100vw, 260px"
+                    />
+                    {gallery.length ? (
+                      <div className={styles.nonMotorizedGallery} aria-label={`${vehicle.name} photos`}>
+                        {gallery.map((imageKey) => {
+                          const galleryImage = nonMotorizedImages[imageKey as keyof typeof nonMotorizedImages];
+
+                          return (
+                            <Image
+                              key={imageKey}
+                              src={galleryImage.src}
+                              alt={galleryImage.alt}
+                              className={styles.nonMotorizedThumb}
+                              sizes="64px"
+                            />
+                          );
+                        })}
+                      </div>
+                    ) : null}
+                    <div>
+                      <strong>{vehicle.name}</strong>
+                      <p>{vehicle.type}</p>
+                      <dl className={styles.nonMotorizedMeta}>
+                        <div>
+                          <dt>Best for</dt>
+                          <dd>{vehicle.bestFor}</dd>
+                        </div>
+                        <div>
+                          <dt>Start point</dt>
+                          <dd>{vehicle.pickup}</dd>
+                        </div>
+                      </dl>
+                      <p>{vehicle.detail}</p>
+                    </div>
+                  </section>
+                );
+              })}
+            </div>
+          </article>
 
           <article className={styles.panel}>
             <div className={styles.panelHeader}>
@@ -784,7 +870,8 @@ export function July2026App({ selectedGuestSlug }: July2026AppProps) {
                 <p>{rule.detail}</p>
                 {"href" in rule && rule.href ? (
                   <a className={styles.ruleLink} href={rule.href}>
-                    {rule.action}
+                    <CtaIcon name="radio" />
+                    <span>{rule.action}</span>
                   </a>
                 ) : null}
               </section>
@@ -809,7 +896,8 @@ export function July2026App({ selectedGuestSlug }: July2026AppProps) {
             ))}
           </ol>
           <a className={styles.mapButton} href="/july2026/meals">
-            Open Meals Guide
+            <CtaIcon name="meal" />
+            <span>Open Meals Guide</span>
           </a>
         </article>
       </section>
@@ -831,16 +919,16 @@ export function July2026App({ selectedGuestSlug }: July2026AppProps) {
 
       <footer className={styles.footer}>
         <span>July 2026 sponsors</span>
-        <a href={lilyRooSpotifyHref} target="_blank" rel="noreferrer">
+        <a href="https://open.spotify.com/album/5TBsbgE68DTPlAFsPsLEhi" target="_blank" rel="noreferrer">
           Spotify debut
         </a>
-        <a href={lilyRooSiteHref} target="_blank" rel="noreferrer">
+        <a href="https://www.lilyroo.com/" target="_blank" rel="noreferrer">
           Lily Roo site
         </a>
-        <a href={lmptfySiteHref} target="_blank" rel="noreferrer">
+        <a href="https://letmepromptthatforyou.net/" target="_blank" rel="noreferrer">
           LetMePromptThatForYou.net
         </a>
-        <a href={echoThreadYouTubeHref} target="_blank" rel="noreferrer">
+        <a href="https://www.youtube.com/watch?v=f6Vf0YJLzyo" target="_blank" rel="noreferrer">
           Echo Thread
         </a>
         <a href={hostSmsHref}>Contact Host</a>

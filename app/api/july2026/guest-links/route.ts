@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { guestAssignments } from "@/app/july2026/data";
+import { authorizeAdminRequest } from "@/lib/adminAuth";
 import {
   listJulyGuestLinks,
   regenerateJulyGuestLink,
@@ -12,7 +13,10 @@ function isKnownGuest(slug: string) {
   return guestAssignments.some((guest) => guest.slug === slug);
 }
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const auth = await authorizeAdminRequest(request);
+  if (!auth.ok) return auth.response;
+
   const links = await listJulyGuestLinks();
 
   return NextResponse.json({
@@ -25,6 +29,9 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  const auth = await authorizeAdminRequest(request, { mutation: true });
+  if (!auth.ok) return auth.response;
+
   const body = (await request.json().catch(() => null)) as
     | { action?: string; slug?: string }
     | null;

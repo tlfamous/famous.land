@@ -8,36 +8,35 @@ import { ProgressBar } from "@/components/ProgressBar";
 import { getZoneQuestStatuses, TOTAL_MARKERS, uniqueFoundIds } from "@/lib/game";
 import {
   addLocalScannedMarker,
+  getOrCreateDeviceId,
   getOrCreatePlayerId,
   hasSavedProgress,
   incrementLocalMarkerVisit
 } from "@/lib/localPlayer";
+import { TESTER_SCAN_SOURCE } from "@/lib/testerMode";
 import type { Marker } from "@/lib/types";
 
 type ScanMoment = "loading" | "first" | "new" | "repeat";
 
+function testerHref(path: string) {
+  return `${path}?scan_source=${TESTER_SCAN_SOURCE}`;
+}
+
 export function MarkerScanClient({ marker }: { marker: Marker }) {
   const [foundIds, setFoundIds] = useState<string[]>([]);
+  const [isTestMode, setIsTestMode] = useState(false);
   const [visitCount, setVisitCount] = useState(0);
   const [saved, setSaved] = useState(false);
   const [serverMessage, setServerMessage] = useState("");
   const [scanMoment, setScanMoment] = useState<ScanMoment>("loading");
 
   useEffect(() => {
+    let cancelled = false;
     const playerId = getOrCreatePlayerId();
-    const markerVisitCount = incrementLocalMarkerVisit(marker.marker_id);
-    const localResult = addLocalScannedMarker(marker.marker_id);
-    const nextScanMoment: ScanMoment = localResult.alreadyFound
-      ? "repeat"
-      : localResult.markerIds.length === 1
-        ? "first"
-        : "new";
+    const deviceId = getOrCreateDeviceId();
     const isTestScan =
-      new URLSearchParams(window.location.search).get("scan_source") === "tester";
-    setScanMoment(nextScanMoment);
-    setVisitCount(markerVisitCount);
-    setFoundIds(localResult.markerIds);
-    setSaved(hasSavedProgress());
+      new URLSearchParams(window.location.search).get("scan_source") === TESTER_SCAN_SOURCE;
+    setIsTestMode(isTestScan);
 
     fetch("/api/scan", {
       method: "POST",
@@ -46,19 +45,41 @@ export function MarkerScanClient({ marker }: { marker: Marker }) {
       },
       body: JSON.stringify({
         player_id: playerId,
+        device_id: deviceId,
         marker_id: marker.marker_id,
         is_test: isTestScan
       })
     })
       .then((response) => response.json())
       .then((data: { ok?: boolean; is_new?: boolean; error?: string }) => {
+        if (cancelled) return;
+
         if (!data.ok) {
-          setServerMessage(data.error ?? "This find is saved on this phone.");
+          setServerMessage(data.error ?? "This scan was not added to your quest yet.");
+          return;
         }
+
+        const markerVisitCount = incrementLocalMarkerVisit(marker.marker_id);
+        const localResult = addLocalScannedMarker(marker.marker_id);
+        const nextScanMoment: ScanMoment = localResult.alreadyFound
+          ? "repeat"
+          : localResult.markerIds.length === 1
+            ? "first"
+            : "new";
+
+        setScanMoment(nextScanMoment);
+        setVisitCount(markerVisitCount);
+        setFoundIds(localResult.markerIds);
+        setSaved(hasSavedProgress());
       })
       .catch(() => {
-        setServerMessage("This find is saved on this phone. Server sync can catch up later.");
+        if (cancelled) return;
+        setServerMessage("This scan was not added to your quest yet. Try again in a moment.");
       });
+
+    return () => {
+      cancelled = true;
+    };
   }, [marker.marker_id]);
 
   const foundCount = uniqueFoundIds(foundIds).length;
@@ -72,6 +93,7 @@ export function MarkerScanClient({ marker }: { marker: Marker }) {
   const activeZoneSlug = zoneMapSlugs[marker.zone];
   const foundMarkerLabel = foundCount === 1 ? "1 marker" : `${foundCount} markers`;
   const isFirstScan = scanMoment === "first";
+  const questHref = isTestMode ? testerHref("/quest") : "/quest";
   const foundMessage =
     isFirstScan
       ? "First scan saved. This phone is tracking your quest."
@@ -106,7 +128,10 @@ export function MarkerScanClient({ marker }: { marker: Marker }) {
           <div className="first-scan-steps">
             <div>
               <span>Game</span>
-              <p>Find QR markers around Famous Land to finish the four zone quests.</p>
+              <p>
+                Find QR markers around Famous Land to finish all four zones. Click
+                &quot;Quest&quot; above to see the maps.
+              </p>
             </div>
             <div>
               <span>Safety</span>
@@ -119,14 +144,6 @@ export function MarkerScanClient({ marker }: { marker: Marker }) {
                 you become an active player.
               </p>
             </div>
-          </div>
-          <div className="button-row">
-            <Link className="button primary" href="/quest">
-              View Famous Land Quest
-            </Link>
-            <Link className="button secondary" href="/safety">
-              Safety note
-            </Link>
           </div>
           {serverMessage ? <p className="notice">{serverMessage}</p> : null}
         </section>
@@ -155,7 +172,7 @@ export function MarkerScanClient({ marker }: { marker: Marker }) {
             <Link className="button primary" href="/save-progress">
               Save my progress
             </Link>
-            <Link className="button secondary" href="/quest">
+            <Link className="button secondary" href={questHref}>
               Maybe later
             </Link>
           </div>
@@ -173,7 +190,7 @@ export function MarkerScanClient({ marker }: { marker: Marker }) {
       ) : null}
 
       <div className="card marker-progress-card marker-app-panel">
-        <h2>Zone quest</h2>
+        <h2>Zone progress</h2>
         <div className="quest-progress-list">
           {zoneQuests.map((quest) => (
             <div className="quest-progress-row" key={quest.id}>
@@ -193,14 +210,6 @@ export function MarkerScanClient({ marker }: { marker: Marker }) {
         <div>
           <span>Field note</span>
           <p>{marker.field_note}</p>
-        </div>
-        <div>
-          <span>Outdoor challenge</span>
-          <p>{marker.challenge}</p>
-        </div>
-        <div>
-          <span>Clue</span>
-          <p>{marker.clue}</p>
         </div>
       </div>
     </div>

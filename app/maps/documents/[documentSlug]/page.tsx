@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { requireAdminPage } from "@/lib/adminAuth";
 import {
   getMapReferenceImage,
   getMapReferencePages,
@@ -38,6 +39,7 @@ export async function generateMetadata({
 }
 
 export default async function MapDocumentPage({ params }: MapDocumentPageProps) {
+  await requireAdminPage("/maps");
   const { documentSlug } = await params;
   const image = getMapReferenceImage(documentSlug);
   const pages = getMapReferencePages(documentSlug);

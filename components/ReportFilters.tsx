@@ -1,29 +1,22 @@
 "use client";
 
 import { useState, type ChangeEvent } from "react";
-import type { ScanReportFilters, ScanTimelineUnit } from "@/lib/db";
+import type { ScanReportFilters, ScanReportPlayerOption, ScanTimelineUnit } from "@/lib/db";
 
 type ReportFiltersProps = {
   zoneOptions: string[];
   filters: ScanReportFilters;
-  playerOptions: string[];
-  summary: string;
+  playerOptions: ScanReportPlayerOption[];
 };
 
 export function ReportFilters({
   zoneOptions,
   filters,
-  playerOptions,
-  summary
+  playerOptions
 }: ReportFiltersProps) {
   const [expanded, setExpanded] = useState(false);
-  const summaryItems = [
-    { label: "Date range", value: `${formatDateInput(filters.start_date)} to ${formatDateInput(filters.end_date)}` },
-    { label: "Grouping", value: timelineUnitLabel(filters.unit) },
-    { label: "Zone", value: filters.zone || "All zones" },
-    { label: "Player", value: filters.player_id ? shortPhoneId(filters.player_id) : "All players" },
-    { label: "Scan type", value: filters.include_tests ? "Test scans included" : "Test scans hidden" }
-  ];
+  const selectedZones = new Set(filters.zones);
+  const selectedPlayers = new Set(filters.player_emails);
 
   function handleTimelineUnitChange(event: ChangeEvent<HTMLSelectElement>) {
     event.currentTarget.form?.requestSubmit();
@@ -32,18 +25,6 @@ export function ReportFilters({
   return (
     <section className="report-filter-card" aria-label="Dashboard filters">
       <div className="report-filter-summary">
-        <div>
-          <span>Filters</span>
-          <strong className="sr-only">{summary}</strong>
-          <div className="report-filter-chip-row" aria-hidden="true">
-            {summaryItems.map((item) => (
-              <span className="report-filter-chip" key={item.label}>
-                <b>{item.label}</b>
-                {item.value}
-              </span>
-            ))}
-          </div>
-        </div>
         <button
           aria-controls="dashboard-filter-form"
           aria-expanded={expanded}
@@ -51,12 +32,13 @@ export function ReportFilters({
           type="button"
           onClick={() => setExpanded((current) => !current)}
         >
-          {expanded ? "Hide filters" : "Edit filters"}
+          <span aria-hidden="true" className="filter-toggle-button-icon" />
+          {expanded ? "Hide filters" : "Filters"}
         </button>
       </div>
 
       {expanded ? (
-        <form className="report-filter-form" action="/admin" id="dashboard-filter-form" method="get">
+        <form className="report-filter-form" action="/quest/admin" id="dashboard-filter-form" method="get">
           <label>
             <span>Start date</span>
             <input name="start_date" type="date" defaultValue={filters.start_date} />
@@ -75,28 +57,20 @@ export function ReportFilters({
               ))}
             </select>
           </label>
-          <label>
-            <span>Zone</span>
-            <select name="zone" defaultValue={filters.zone}>
-              <option value="">All zones</option>
-              {zoneOptions.map((zone) => (
-                <option key={zone} value={zone}>
-                  {zone}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            <span>Player</span>
-            <select name="player_id" defaultValue={filters.player_id}>
-              <option value="">All players</option>
-              {playerOptions.map((playerId) => (
-                <option key={playerId} value={playerId}>
-                  {shortPhoneId(playerId)}
-                </option>
-              ))}
-            </select>
-          </label>
+          <MultiSelectFilter
+            emptyLabel="All zones"
+            label="Zone"
+            name="zone"
+            options={zoneOptions.map((zone) => ({ label: zone, value: zone }))}
+            selectedValues={selectedZones}
+          />
+          <MultiSelectFilter
+            emptyLabel="All players"
+            label="Player"
+            name="player_email"
+            options={playerOptions}
+            selectedValues={selectedPlayers}
+          />
           <label className="report-filter-checkbox">
             <input name="include_tests" type="hidden" value="0" />
             <input
@@ -111,7 +85,7 @@ export function ReportFilters({
             <button className="button primary compact-button" type="submit">
               Apply filters
             </button>
-            <a className="button secondary compact-button" href="/admin">
+            <a className="button secondary compact-button" href="/quest/admin">
               Reset
             </a>
           </div>
@@ -121,8 +95,48 @@ export function ReportFilters({
   );
 }
 
-function shortPhoneId(phoneId: string) {
-  return phoneId.length > 12 ? `${phoneId.slice(0, 8)}...` : phoneId;
+function MultiSelectFilter({
+  emptyLabel,
+  label,
+  name,
+  options,
+  selectedValues
+}: {
+  emptyLabel: string;
+  label: string;
+  name: string;
+  options: { label: string; title?: string; value: string }[];
+  selectedValues: Set<string>;
+}) {
+  const selectedCount = selectedValues.size;
+  const summary = selectedCount === 0 ? emptyLabel : `${selectedCount} selected`;
+
+  return (
+    <fieldset className="report-filter-multiselect">
+      <legend>{label}</legend>
+      <details>
+        <summary>
+          <span>{summary}</span>
+        </summary>
+        <div className="report-filter-option-panel">
+          <p>{selectedCount === 0 ? emptyLabel : `${selectedCount} selected. Uncheck any item to remove it.`}</p>
+          <div className="report-filter-option-list">
+            {options.map((option) => (
+              <label key={option.value} title={option.title}>
+                <input
+                  defaultChecked={selectedValues.has(option.value)}
+                  name={name}
+                  type="checkbox"
+                  value={option.value}
+                />
+                <span>{option.label}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+      </details>
+    </fieldset>
+  );
 }
 
 function timelineUnitLabel(unit: ScanTimelineUnit) {
@@ -135,18 +149,4 @@ function timelineUnitLabel(unit: ScanTimelineUnit) {
   }
 
   return "Weekly";
-}
-
-function formatDateInput(value: string) {
-  const [year, month, day] = value.split("-").map(Number);
-  if (!year || !month || !day) {
-    return value;
-  }
-
-  return new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC"
-  }).format(new Date(Date.UTC(year, month - 1, day)));
 }

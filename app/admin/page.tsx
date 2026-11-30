@@ -1,46 +1,25 @@
-import type { Metadata } from "next";
-import { AdminReports } from "@/components/AdminReports";
-import type { ScanReportFilterInput } from "@/lib/db";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Famous Land Admin",
-  description: "Dashboard for Famous Land game scans, testing, and map building."
-};
-
-export const dynamic = "force-dynamic";
-export const runtime = "nodejs";
-
-type AdminPageProps = {
+type LegacyAdminPageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 };
 
-export default async function AdminPage({ searchParams }: AdminPageProps) {
-  const params = (await searchParams) ?? {};
-  const filters: ScanReportFilterInput = {
-    start_date: firstParam(params.start_date),
-    end_date: firstParam(params.end_date),
-    unit: firstParam(params.unit),
-    zone: firstParam(params.zone),
-    player_id: firstParam(params.player_id),
-    include_tests: includeTestsParam(params.include_tests)
-  };
-
-  return (
-    <div className="stack admin-page">
-      <AdminReports filters={filters} />
-    </div>
-  );
+export default async function LegacyAdminPage({ searchParams }: LegacyAdminPageProps) {
+  redirect(buildAdminRedirectHref([], (await searchParams) ?? {}));
 }
 
-function firstParam(value: string | string[] | undefined) {
-  return Array.isArray(value) ? value[value.length - 1] : value;
-}
+function buildAdminRedirectHref(
+  path: string[],
+  params: Record<string, string | string[] | undefined>
+) {
+  const query = new URLSearchParams();
 
-function includeTestsParam(value: string | string[] | undefined) {
-  if (value === undefined) {
-    return undefined;
+  for (const [key, value] of Object.entries(params)) {
+    for (const item of Array.isArray(value) ? value : [value]) {
+      if (item !== undefined) query.append(key, item);
+    }
   }
 
-  const values = Array.isArray(value) ? value : [value];
-  return values.includes("1");
+  const destination = `/quest/admin${path.length ? `/${path.join("/")}` : ""}`;
+  return query.size ? `${destination}?${query.toString()}` : destination;
 }

@@ -25,7 +25,12 @@ type FamousLandMapSvgProps = {
   activeSlug: string;
   ariaLabel: string;
   activeMarkerId?: string;
+  activeSlugs?: string[];
   className?: string;
+  markerCounts?: Record<string, number>;
+  markerCountMode?: boolean;
+  markerZoneSlugs?: string[];
+  preserveAspectRatio?: string;
   showWalkingTrails?: boolean;
   viewBox?: string;
   zoneSlugs?: string[];
@@ -73,6 +78,44 @@ const walkingTrails: WalkingTrail[] = [
       { x: 22.7, y: 96.4 },
       { x: 20.8, y: 101.2 }
     ]
+  },
+  {
+    name: "Treetop Trail",
+    path:
+      "M94.8 37.4 C95.7 37.8 96.4 38.8 96.8 40.0 C97.5 41.9 96.7 43.8 96.0 45.2 C96.8 47.6 96.8 50.3 96.6 53.4 C96.5 57.1 96.7 60.9 96.6 64.8 C96.5 67.3 96.4 69.5 95.8 71.0 C93.5 70.9 91.6 70.6 90.1 69.8 C88.5 68.9 87.6 67.5 86.7 66.8 C85.9 67.2 85.4 68.3 85.5 69.8",
+    label: { rotate: -89, x: 94.2, y: 57.4 },
+    markerColor: "#f0d732",
+    markers: [
+      { x: 96.1, y: 39.0 },
+      { x: 96.4, y: 44.3 },
+      { x: 96.6, y: 49.8 },
+      { x: 96.6, y: 55.4 },
+      { x: 96.6, y: 60.8 },
+      { x: 96.5, y: 66.6 },
+      { x: 95.2, y: 70.9 },
+      { x: 91.1, y: 70.5 },
+      { x: 87.8, y: 68.0 },
+      { x: 85.6, y: 69.6 }
+    ]
+  },
+  {
+    name: "Warblers Way",
+    path:
+      "M46.0 57.8 C46.6 52.2 48.8 47.4 50.3 42.2 C52.0 36.5 53.8 31.5 58.0 28.8 C61.8 26.4 66.5 26.1 72.4 26.0 C74.5 25.9 75.6 25.1 75.9 23.0 C76.2 21.0 76.2 19.3 76.1 17.8",
+    label: { rotate: -58, x: 52.6, y: 41.6 },
+    markerColor: "#f0d732",
+    markers: [
+      { x: 46.0, y: 57.8 },
+      { x: 47.4, y: 52.0 },
+      { x: 49.4, y: 46.0 },
+      { x: 51.2, y: 39.6 },
+      { x: 54.2, y: 32.8 },
+      { x: 59.2, y: 28.2 },
+      { x: 65.6, y: 26.6 },
+      { x: 72.4, y: 26.0 },
+      { x: 75.8, y: 23.0 },
+      { x: 76.1, y: 18.4 }
+    ]
   }
 ];
 
@@ -82,6 +125,24 @@ const hilltopZonePath =
 const visualZoneOrder = ["treetop-terrace", "on-the-water", "lakeview", "monomonac-hill"];
 const fullMapViewBox = "0 0 100 100";
 const zoomedMapViewBoxSize = 38;
+const markerPreviewViewBoxOverrides: Record<string, string> = {
+  "FF-TREE-004": "39 68 32 32",
+  "FF-TREE-005": "54 64 30 30",
+  "FF-TREE-006": "61 50 30 30",
+  "FF-TREE-007": "67 34 30 30"
+};
+const dashboardZoneViewBoxes: Record<Zone, string> = {
+  Lakeview: "42 40 60 60",
+  "No Wake": "50 4 50 50",
+  Treetop: "52 30 48 48",
+  Hillside: "18 4 82 82"
+};
+const questZoneViewBoxes: Record<Zone, string> = {
+  Lakeview: "48 22 35 78",
+  "No Wake": "75 9 25 48",
+  Treetop: "76 32 24 46",
+  Hillside: "24 5 58 78"
+};
 
 export const zoneMapSlugs: Record<Zone, string> = {
   Treetop: "treetop-terrace",
@@ -90,16 +151,22 @@ export const zoneMapSlugs: Record<Zone, string> = {
   Hillside: "monomonac-hill"
 };
 
+const promoZoneLabels = [
+  { slug: "monomonac-hill", label: "Hillside", x: 55, y: 39 },
+  { slug: "on-the-water", label: "No Wake", x: 90, y: 15 },
+  { slug: "lakeview", label: "Lakeview", x: 73, y: 88 },
+  { slug: "treetop-terrace", label: "Treetop", x: 91, y: 65 }
+];
+
 const visualZones: Record<string, VisualZone> = {
   "monomonac-hill": {
     path:
       "M59.8 7.8 L63.0 12.0 L73.0 12.3 L72.8 28.8 L70.2 34.2 L62.9 34.2 L63.3 46.0 L69.0 46.7 L77.2 54.2 L68.0 55.8 L70.1 57.0 L69.6 66.5 L73.8 67.2 L72.6 70.8 L69.0 73.7 L66.0 78.0 L61.2 80.0 L55.4 80.6 L54.0 75.4 L49.6 64.4 L44.4 56.0 L36.4 52.0 L28.0 44.3 L36.5 31.8 L46.8 21.4 L55.0 10.2 L59.8 7.8 Z",
     points: [
-      { x: 35.3, y: 52.6, label: "Warblers Way / U8U35", markerId: "FF-TREE-008", style: "tag" },
+      { x: 46.0, y: 57.8, label: "Warblers Way / U8U35", markerId: "FF-TREE-008", style: "tag" },
       { x: 54.4, y: 26.5, label: "Cattle Crossroads / XJYYQ", markerId: "FF-TREE-009", style: "tag" },
       { x: 72.8, y: 24.1, label: "Hillside Greenway / CN5UP", markerId: "FF-TREE-010", style: "tag" },
-      { x: 76.5, y: 54.4, label: "Lakeview Notch / XRZ8J", markerId: "FF-TREE-011", style: "tag" },
-      { x: 73.6, y: 68.8, label: "Mirror Pond Landing / AB2MJ", markerId: "FF-TREE-012", style: "tag" }
+      { x: 76.5, y: 54.4, label: "Lakeview Notch / XRZ8J", markerId: "FF-TREE-011", style: "tag" }
     ],
     tone: "#536b35"
   },
@@ -143,8 +210,8 @@ const visualZones: Record<string, VisualZone> = {
       "M92.1 0 L100 0 L100 19.9 L99.4 19.8 L97.8 17.2 L96.3 11.9 L96.9 9.4 L98.6 7.5 L99.2 6.2 L99.1 5.4 L97.2 4.7 L94.5 6.8 L93.1 10.9 L92.7 11 L92.9 13 L92.2 15.2 L91.8 15.4 L91.8 16.1 L93.1 18 L89.4 19 L88.5 20.7 L91.1 21.8 L91.7 23.7 L91.4 26.2 L92 26.6 L93.9 22.5 L94.8 21.7 L95.7 21.9 L96.4 24 L97.6 25.7 L97.7 27.6 L97 31.2 L94.6 35.6 L93.9 35.2 L94.4 35.8 L93.8 36 L93.2 37.9 L92.6 37.8 L92.6 39 L91.6 40.8 L90.4 40.8 L89.5 36.2 L88.7 36 L87.7 37.3 L85.8 46.1 L88.4 43.2 L89.3 44.1 L89 45.2 L88.3 45.4 L88.6 46.6 L84.7 54.7 L83.1 56.2 L82.5 55.8 L82.3 57.7 L81.3 59.8 L78.8 61.2 L77 61.4 L76.6 60.4 L79.1 54.3 L80.3 52.3 L84.2 48.6 L84.1 48.1 L83.5 48.1 L81.7 49 L81.2 48.8 L82.8 46.4 L84.1 45.4 L84 44.4 L82.4 41.6 L81.4 38.6 L78.8 38.4 L78.3 37.9 L81 33.4 L82.4 23.4 L83 22.9 L86.2 22.2 L85.5 19.7 L86.6 17.2 L89.9 11.9 L89.5 10.4 Z",
     points: [
       { x: 91.7, y: 29.3, label: "Island Landing / 8K4P2", markerId: "FF-TREE-001", style: "tag" },
-      { x: 87.9, y: 19.7, label: "Narrow Squeeze / 37TZZ", markerId: "FF-TREE-002", style: "tag" },
-      { x: 83.5, y: 48.3, label: "Solo Lounge / F779V", markerId: "FF-TREE-003", style: "tag" }
+      { x: 83.5, y: 48.3, label: "Solo Lounge / 37TZZ", markerId: "FF-TREE-002", style: "tag" },
+      { x: 87.9, y: 19.7, label: "Narrow Squeeze / F779V", markerId: "FF-TREE-003", style: "tag" }
     ],
     tone: "#0f6d8a"
   },
@@ -156,7 +223,7 @@ const visualZones: Record<string, VisualZone> = {
       { x: 89.2, y: 41.0, label: "Boat Launch / EWNJC", markerId: "FF-TREE-016", style: "tag" },
       { x: 95.3, y: 35.2, label: "Not a Driveway / PUQZA", markerId: "FF-TREE-017", style: "tag" },
       { x: 79.8, y: 70.5, label: "Not much of a Dam View / ETET2", markerId: "FF-TREE-018", style: "tag" },
-      { x: 94.9, y: 69.6, label: "Granite Marker / TAKVU", markerId: "FF-TREE-019", style: "tag" }
+      { x: 95.2, y: 70.9, label: "Granite Marker / TAKVU", markerId: "FF-TREE-019", style: "tag" }
     ],
     tone: "#3e5d2c"
   }
@@ -169,6 +236,12 @@ function getPreviewMapViewBox(
 ) {
   if (!zoomed || !activeMarkerId) {
     return fullMapViewBox;
+  }
+
+  const customViewBox = markerPreviewViewBoxOverrides[activeMarkerId];
+
+  if (customViewBox) {
+    return customViewBox;
   }
 
   const activePoint = visualZones[activeSlug]?.points?.find(
@@ -248,13 +321,18 @@ function SelectedMarkerRing() {
 function renderMapPoint(
   point: NonNullable<VisualZone["points"]>[number],
   pointIndex: number,
-  activeMarkerId?: string
+  activeMarkerId?: string,
+  markerCounts?: Record<string, number>,
+  markerCountMode = false
 ) {
   const isActiveMarker = point.markerId === activeMarkerId;
   const isSelectedMarker = isActiveMarker;
+  const scanCount = point.markerId ? markerCounts?.[point.markerId] : undefined;
   const accessibleLabel = isSelectedMarker
     ? `Selected marker, ${point.label}`
-    : point.label;
+    : scanCount === undefined
+      ? point.label
+      : `${point.label}, ${scanCount} ${scanCount === 1 ? "scan" : "scans"}`;
 
   if (point.style === "tag") {
     return (
@@ -274,7 +352,14 @@ function renderMapPoint(
       >
         <title>{accessibleLabel}</title>
         {isSelectedMarker ? <SelectedMarkerCallout /> : null}
-        <TagMapIcon active={isActiveMarker} selected={isSelectedMarker} />
+        {markerCountMode && scanCount !== undefined ? (
+          <MarkerScanCountBadge count={scanCount} />
+        ) : (
+          <>
+            <TagMapIcon active={isActiveMarker} selected={isSelectedMarker} />
+            {scanCount !== undefined ? <MarkerScanCountBadge count={scanCount} /> : null}
+          </>
+        )}
       </g>
     );
   }
@@ -301,6 +386,24 @@ function renderMapPoint(
       <text x="0" y="0.85">
         {pointIndex + 1}
       </text>
+      {scanCount !== undefined ? <MarkerScanCountBadge count={scanCount} /> : null}
+    </g>
+  );
+}
+
+function MarkerScanCountBadge({ count }: { count: number }) {
+  const label = count > 999 ? "999+" : String(count);
+  const width = Math.max(5.2, label.length * 2.25 + 2.4);
+
+  return (
+    <g
+      aria-hidden="true"
+      className={count ? "map-scan-count-badge" : "map-scan-count-badge zero"}
+    >
+      <rect height="4.9" rx="2.45" width={width} x={-(width / 2)} y="-2.45" />
+      <text x="0" y="0.85">
+        {label}
+      </text>
     </g>
   );
 }
@@ -308,14 +411,25 @@ function renderMapPoint(
 function FamousLandMapSvg({
   activeSlug,
   activeMarkerId,
+  activeSlugs,
   ariaLabel,
   className = "square-map-svg",
+  markerCounts,
+  markerCountMode = false,
+  markerZoneSlugs,
+  preserveAspectRatio = "xMidYMid meet",
   showWalkingTrails = true,
   viewBox = fullMapViewBox,
   zoneSlugs = visualZoneOrder
 }: FamousLandMapSvgProps) {
   return (
-    <svg aria-label={ariaLabel} className={className} role="img" viewBox={viewBox}>
+    <svg
+      aria-label={ariaLabel}
+      className={className}
+      preserveAspectRatio={preserveAspectRatio}
+      role="img"
+      viewBox={viewBox}
+    >
       <image
         className="map-base-image"
         height="100"
@@ -329,7 +443,7 @@ function FamousLandMapSvg({
       <g className="map-zone-layer">
         {zoneSlugs.map((slug) => {
           const visual = visualZones[slug];
-          const isActive = slug === activeSlug;
+          const isActive = activeSlugs ? activeSlugs.includes(slug) : slug === activeSlug;
 
           if (!visual) {
             return null;
@@ -338,16 +452,6 @@ function FamousLandMapSvg({
           return (
             <g className={isActive ? "map-section active" : "map-section"} key={slug}>
               <path d={visual.path} style={{ "--section-color": visual.tone } as CSSProperties} />
-              {isActive
-                ? visual.points
-                    ?.filter((point) => point.markerId !== activeMarkerId)
-                    .map((point, pointIndex) => renderMapPoint(point, pointIndex, activeMarkerId))
-                : null}
-              {isActive
-                ? visual.points
-                    ?.filter((point) => point.markerId === activeMarkerId)
-                    .map((point, pointIndex) => renderMapPoint(point, pointIndex, activeMarkerId))
-                : null}
             </g>
           );
         })}
@@ -408,7 +512,111 @@ function FamousLandMapSvg({
           ))}
         </g>
       ) : null}
+
+      {activeSlugs?.length ? (
+        <g className="promo-map-label-layer" aria-hidden="true">
+          {promoZoneLabels
+            .filter((zone) => activeSlugs.includes(zone.slug))
+            .map((zone) => (
+              <g className="promo-map-zone-label" key={zone.slug}>
+                <rect height="4.9" rx="2.45" width={zone.label.length * 2.1 + 4} x={zone.x - (zone.label.length * 2.1 + 4) / 2} y={zone.y - 3.35} />
+                <text x={zone.x} y={zone.y}>
+                  {zone.label}
+                </text>
+              </g>
+            ))}
+        </g>
+      ) : null}
+
+      <g className="map-marker-layer">
+        {(markerZoneSlugs ?? [activeSlug]).flatMap((slug) =>
+          (visualZones[slug]?.points ?? [])
+            .filter((point) => point.markerId !== activeMarkerId)
+            .map((point, pointIndex) =>
+              renderMapPoint(point, pointIndex, activeMarkerId, markerCounts, markerCountMode)
+            )
+        )}
+        {(markerZoneSlugs ?? [activeSlug]).flatMap((slug) =>
+          (visualZones[slug]?.points ?? [])
+            .filter((point) => point.markerId === activeMarkerId)
+            .map((point, pointIndex) =>
+              renderMapPoint(point, pointIndex, activeMarkerId, markerCounts, markerCountMode)
+            )
+        )}
+      </g>
     </svg>
+  );
+}
+
+export function PromoZoneCompositeMap() {
+  return (
+    <div className="promo-zone-map-wrap" aria-label="Famous Land four-zone map">
+      <div className="promo-zone-map-picture">
+        <FamousLandMapSvg
+          activeSlug=""
+          activeSlugs={visualZoneOrder}
+          ariaLabel="Famous Land map highlighting the Treetop, No Wake, Lakeview, and Hillside zones"
+          className="square-map-svg promo-zone-composite-map"
+          markerZoneSlugs={visualZoneOrder}
+          zoneSlugs={visualZoneOrder}
+        />
+      </div>
+      <ul className="promo-zone-map-legend" aria-label="Quest zones">
+        <li>
+          <span className="promo-zone-swatch treetop" aria-hidden="true" />
+          Treetop
+        </li>
+        <li>
+          <span className="promo-zone-swatch no-wake" aria-hidden="true" />
+          No Wake
+        </li>
+        <li>
+          <span className="promo-zone-swatch lakeview" aria-hidden="true" />
+          Lakeview
+        </li>
+        <li>
+          <span className="promo-zone-swatch hillside" aria-hidden="true" />
+          Hillside
+        </li>
+      </ul>
+    </div>
+  );
+}
+
+export function ZoneScanCountMap({
+  markerCounts,
+  zone
+}: {
+  markerCounts: Record<string, number>;
+  zone: Zone;
+}) {
+  const activeSlug = zoneMapSlugs[zone];
+
+  return (
+    <FamousLandMapSvg
+      activeSlug={activeSlug}
+      ariaLabel={`${zone} scan counts by marker location`}
+      className="report-zone-map-svg"
+      markerCountMode
+      markerCounts={markerCounts}
+      showWalkingTrails={false}
+      viewBox={dashboardZoneViewBoxes[zone]}
+      zoneSlugs={[activeSlug]}
+    />
+  );
+}
+
+export function ZoneDashboardMap({ zone }: { zone: Zone }) {
+  const activeSlug = zoneMapSlugs[zone];
+
+  return (
+    <FamousLandMapSvg
+      activeSlug={activeSlug}
+      ariaLabel={`${zone} Zone map`}
+      className="square-map-svg quest-zone-map-svg"
+      viewBox={questZoneViewBoxes[zone]}
+      zoneSlugs={[activeSlug]}
+    />
   );
 }
 

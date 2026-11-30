@@ -1,0 +1,24 @@
+{
+  "name": "Alex",
+  "short_name": "Alex",
+  "description": "Tod's personal agent for fetching, alerting, and supervised learning.",
+  "start_url": "/alex",
+  "scope": "/alex",
+  "display": "standalone",
+  "background_color": "#f3f0e8",
+  "theme_color": "#161b14",
+  "icons": [
+    {
+      "src": "/alex/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/alex/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

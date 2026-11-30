@@ -1,11 +1,18 @@
 import { getLaunchStatusText } from "../../data";
+import { requireJulyAdminRequest } from "../auth";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
-export function GET() {
+export async function GET(request: Request) {
+  const deniedResponse = await requireJulyAdminRequest(request);
+
+  if (deniedResponse) {
+    return deniedResponse;
+  }
+
   return new Response(getLaunchStatusText(), {
     headers: {
-      "Cache-Control": "public, max-age=300",
+      "Cache-Control": "private, no-store",
       "Content-Type": "text/plain; charset=utf-8"
     }
   });
