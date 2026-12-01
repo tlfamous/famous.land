@@ -52,8 +52,8 @@ export default async function SaunaProjectPage() {
         <dt>Door</dt><dd>Glass door with alder frame, 27⅛″ × 75″ in a 28″ × 76″ rough opening (Finn Sauna quote #348). Gray-tint glass chosen Nov 24.</dd>
         <dt>Stove</dt><dd>HUUM HIVE Flow, 9.8 kW wood-fired</dd>
         <dt>Interior</dt><dd>Foil vapor barrier and 1×4 thermo-aspen tongue-and-groove (STS4)</dd>
-        <dt>Slab</dt><dd>4″ concrete with welded wire mesh, over XPS foam</dd>
-        <dt>Rainscreen</dt><dd>4″ dimpled HDPE membrane wrapped around the slab perimeter at ground level, separating the wall framing from the slab and giving water a drainage path, with 100% pure copper mesh tucked along the bottom as a rustproof, mouse-resistant bug and rodent screen</dd>
+        <dt>Slab</dt><dd>3″ concrete with welded wire mesh, over 2″ XPS foam on the patio</dd>
+        <dt>Rainscreen</dt><dd>DRY-UP dimpled HDPE membrane (4″ × 65′ roll, DB-04-R) installed 4.5″ deep around the slab perimeter, separating the wall framing from the slab and giving water a drainage path, with 100% pure copper mesh tucked under the bottom at patio level as a rustproof, mouse-resistant bug and rodent screen</dd>
       </dl>
     </div>
   </section>
@@ -90,11 +90,11 @@ export default async function SaunaProjectPage() {
   {/* 3. TIMELINE */}
   <section className="pj-block" id="timeline">
     <h2>Build timeline</h2>
-    <p>Dates come from the photos. The slab is <strong>4″ of concrete with welded wire mesh, over XPS foam</strong>.</p>
+    <p>Dates come from the photos. The slab is <strong>3″ of concrete with welded wire mesh, over 2″ XPS foam on the patio</strong>.</p>
     <ol className="pj-timeline">
       <li>
         <span className="pj-date">Sun, Nov 1</span> · XPS foam layout
-        <p>Pink XPS foam cut to the round footprint with one squared corner, laid on the paver patio inside the curved block wall.</p>
+        <p>Pink 2″ XPS foam cut to the round footprint with one squared corner, laid on the paver patio inside the curved block wall.</p>
         <div className="pj-photos">
           <figure><a href="/projects-assets/sauna/timeline/2026-11-01_01_xps-foam-layout.jpg"><img src="/projects-assets/sauna/timeline/2026-11-01_01_xps-foam-layout.jpg" alt="Pink XPS foam cut to the sauna footprint on the paver patio" width="1200" height="1600" loading="lazy" /></a><figcaption>Foam laid out</figcaption></figure>
         </div>
@@ -162,7 +162,7 @@ export default async function SaunaProjectPage() {
           <li><strong>Ceiling:</strong> 826 mm (about 32½″), per HUUM's table</li>
           <li>At least 50 mm (2″) from a non-combustible wall.</li>
           <li>A single light heat shield (7 mm fiber-cement board or 1 mm metal, 30 mm air gap) cuts side distances by 50%; a double shield by up to 75%; ceiling by 25% with a single shield.</li>
-          <li><strong>Floor:</strong> concrete at least 50 mm thick is fine. The 4″ slab qualifies.</li>
+          <li><strong>Floor:</strong> concrete at least 50 mm thick is fine. The 3″ slab qualifies.</li>
         </ul>
         <h3>Room</h3>
         <ul>
@@ -213,7 +213,7 @@ export default async function SaunaProjectPage() {
         <dl className="pj-specs">
           <dt>Product</dt><dd>DRY-UP Dimple Board, 4″ wide × 65′ roll (SKU DB-04-R)</dd>
           <dt>Material</dt><dd>HDPE membrane, about 24 mil, 5/16″ dimple height</dd>
-          <dt>Role</dt><dd>Wraps the slab perimeter at ground level to separate the exterior wall and frame from the slab and give water a drainage path</dd>
+          <dt>Role</dt><dd>Installed 4.5″ deep around the slab perimeter to separate the exterior wall and frame from the slab and give water a drainage path. Product is a 4″-wide roll (DB-04-R).</dd>
           <dt>Order</dt><dd>Resch Enterprises (Do-It-Yourself Basement Solutions), order #11308, invoice #13637, Jan 24, 2026. Delivered Jan 29, 2026.</dd>
           <dt>Cost</dt><dd>$66.38 ($38.95 + $27.43 freight, no tax)</dd>
         </dl>
@@ -221,7 +221,7 @@ export default async function SaunaProjectPage() {
         <h3>Copper mesh (slab perimeter screen)</h3>
         <dl className="pj-specs">
           <dt>Product</dt><dd>3rd Gen 100% pure copper mesh, 2 rolls with scissors</dd>
-          <dt>Role</dt><dd>Rustproof, mouse-resistant bug and rodent screen tucked along the bottom of the 4″ DRY-UP dimple board around the ~27 ft slab perimeter</dd>
+          <dt>Role</dt><dd>Rustproof, mouse-resistant bug and rodent screen tucked under the bottom of the dimple board (installed 4.5″ deep) around the ~27 ft slab perimeter</dd>
           <dt>Order</dt><dd>Amazon order 113-5146242-6105802, Nov 30, 2026. Arriving Dec 2, 2026.</dd>
           <dt>Cost</dt><dd>$14.86</dd>
         </dl>
@@ -235,7 +235,7 @@ export default async function SaunaProjectPage() {
         <tr><td><strong>Finn Sauna order (quote #348)</strong></td><td>800 lineal ft 1×4 STS4 thermo-aspen T&amp;G · HUUM HIVE Flow 9.8 kW · 10 boxes of stones · HUUM backside thru-wall chimney kit · glass door with alder frame, 27⅛″ × 75″</td><td className="pj-num">Quote total $11,425.06 (Nov 20, before revision)</td><td><span className="pj-pill pj-ok">Ordered</span> Quote approved and deposit paid Nov 20; Finn ordered the wood Nov 24</td></tr>
         <tr><td>Window glass</td><td>American Standard Ovation Curve 46–48 in. × 72 in. sliding frameless shower door, Silver Shine (model AM00845400.213)</td><td className="pj-num">$499.00</td><td><span className="pj-pill pj-ok">Bought</span> Picked up Feb 1, 2026</td></tr>
         <tr><td>Dimpled rainscreen</td><td>DRY-UP Dimple Board 4″ × 65′ roll (DB-04-R), slab perimeter</td><td className="pj-num">$38.95 + $27.43 freight</td><td><span className="pj-pill pj-ok">Bought</span> Delivered Jan 29, 2026</td></tr>
-        <tr><td>Copper mesh (slab perimeter)</td><td>3rd Gen 100% pure copper mesh, 2 rolls with scissors. Tucked along the bottom of the 4″ DRY-UP dimple board around the ~27 ft slab perimeter (rustproof, mouse-resistant bug/rodent screen).</td><td className="pj-num">$14.86</td><td><span className="pj-pill pj-ok">Bought</span> Ordered Nov 30, arriving Dec 2, 2026</td></tr>
+        <tr><td>Copper mesh (slab perimeter)</td><td>3rd Gen 100% pure copper mesh, 2 rolls with scissors. Tucked under the bottom of the dimple board (installed 4.5″ deep) around the ~27 ft slab perimeter (rustproof, mouse-resistant bug/rodent screen).</td><td className="pj-num">$14.86</td><td><span className="pj-pill pj-ok">Bought</span> Ordered Nov 30, arriving Dec 2, 2026</td></tr>
         <tr><td>Concrete and mesh</td><td>Quikrete 60 lb concrete mix ×20 · welded wire mesh sheets 42″ × 84″ ×4</td><td className="pj-num">$97.00 · $71.48</td><td><span className="pj-pill pj-ok">Bought</span> Nov 6–7, used in the slab</td></tr>
         <tr><td>Siding</td><td>LP SmartSide ExpertFinish 38 Series, Harvest Honey, 6″ (5.84″ face), 3/8″ × 16 ft. Cedar Texture or Brushed Smooth. Plus Harvest Honey touch-up kit.</td><td className="pj-num">By quote</td><td><span className="pj-pill pj-muted">Planned</span></td></tr>
         <tr><td>Low supply vent (4″ stainless)</td><td>Europlast DM100i disc valve · Europlast DMT100i flat face · Unique Bargains 304 adjustable diffuser</td><td className="pj-num">$16.44 · $21.91 · $22.49</td><td><span className="pj-pill pj-muted">Planned</span> pick one</td></tr>
@@ -262,7 +262,7 @@ export default async function SaunaProjectPage() {
         <tr><td>Jan 24, 2026</td><td>Home Depot</td><td>American Standard Ovation Curve shower door (window glass), order WK14563146, no tax. Picked up Feb 1 in Keene, NH.</td><td className="pj-num">$499.00</td></tr>
         <tr><td>Nov 6, 2026</td><td>Home Depot</td><td>Quikrete 60 lb ×20 ($97.00), welded wire mesh 42″ × 84″ ×4 ($71.48), tax $10.53. Picked up Nov 7.</td><td className="pj-num">$179.01</td></tr>
         <tr><td>Nov 20, 2026</td><td>Finn Sauna</td><td>Deposit on quote #348 (wood, stove, stones, chimney kit, door)</td><td className="pj-num">$5,376.50</td></tr>
-        <tr><td>Nov 30, 2026</td><td>Amazon</td><td>3rd Gen 100% pure copper mesh (2 rolls with scissors), order 113-5146242-6105802. Tucked along the bottom of the 4″ dimple board around the slab perimeter. Arriving Dec 2.</td><td className="pj-num">$14.86</td></tr>
+        <tr><td>Nov 30, 2026</td><td>Amazon</td><td>3rd Gen 100% pure copper mesh (2 rolls with scissors), order 113-5146242-6105802. Tucked under the bottom of the dimple board (installed 4.5″ deep) around the slab perimeter. Arriving Dec 2.</td><td className="pj-num">$14.86</td></tr>
         <tr><td>TBD</td><td>Finn Sauna</td><td>Balance on quote #348</td><td className="pj-num pj-blank">to be filled in</td></tr>
         <tr><td>~Nov 1</td><td>?</td><td>XPS foam board</td><td className="pj-num pj-blank">to be filled in</td></tr>
         <tr><td>Nov</td><td>?</td><td>Lumber: 2×4s, 4×4s, form boards</td><td className="pj-num pj-blank">to be filled in</td></tr>
@@ -279,13 +279,13 @@ export default async function SaunaProjectPage() {
   <section className="pj-block" id="decisions">
     <h2>Decision log</h2>
     <ul className="pj-log">
-      <li><time dateTime="2026-11-07">Nov 7</time><div>Slab poured: 4″ concrete with welded wire mesh over XPS foam (thickness and mesh confirmed Nov 30).</div></li>
+      <li><time dateTime="2026-11-07">Nov 7</time><div>Slab poured: 3″ concrete with welded wire mesh over 2″ XPS foam on the patio (thickness and mesh confirmed Nov 30).</div></li>
       <li><time dateTime="2026-11-10">Nov 10</time><div>Asked Finn Sauna for a quote: thermo-aspen STS4 T&amp;G, HUUM HIVE Flow, glass door as a left-hand outswing with the hinge on the right, and a flue going out the wall behind the stove, then up.</div></li>
       <li><time dateTime="2026-11-18">Nov 18</time><div>A clear (non-frosted) door is fine, since it's faster than the overseas frosted one. Delivery priority: wood, then stove and chimney, then door.</div></li>
       <li><time dateTime="2026-11-20">Nov 20</time><div>Finn quote #348 received. Accepted the 28″ × 76″ rough opening and confirmed the chimney kit includes two 1 m pipe sections and a cap. Approved the quote and paid the deposit the same day.</div></li>
       <li><time dateTime="2026-11-24">Nov 24</time><div>Finn ordered the wood. Door glass: gray tint instead of clear.</div></li>
       <li><time dateTime="2026-11-29">Nov 29</time><div>Siding: Harvest Honey LP SmartSide, installed vertically with narrow 5.84″ boards. Window: two curved shower-door panes with a ½″ post and a three-layer steam-bent cedar header. Sill: alder inside, black PVC outside. Shopping list: ProSaunas alder hatch picked for the drying vent.</div></li>
-      <li><time dateTime="2026-11-30">Nov 30</time><div>9 ft walls. Glass 6 ft tall starting 6″ off the ground. Roof that reads flat, with a copper ring. Straight chimney pipe with no collar or cap showing. Slab confirmed 4″ with mesh. Window placed clear of the patio wall, facing the entry side. PROSAUNAS LED kit added as the lower-cost lighting option. Ordered 100% pure copper mesh to tuck along the bottom of the 4″ dimple board around the slab perimeter.</div></li>
+      <li><time dateTime="2026-11-30">Nov 30</time><div>9 ft walls. Glass 6 ft tall starting 6″ off the ground. Roof that reads flat, with a copper ring. Straight chimney pipe with no collar or cap showing. Slab confirmed 3″ with mesh, over 2″ XPS on the patio. Window placed clear of the patio wall, facing the entry side. PROSAUNAS LED kit added as the lower-cost lighting option. Ordered 100% pure copper mesh to tuck under the bottom of the dimple board (installed 4.5″ deep) around the slab perimeter.</div></li>
     </ul>
   </section>
 
