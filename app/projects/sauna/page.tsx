@@ -136,6 +136,20 @@ export default async function SaunaProjectPage() {
         </div>
       </li>
       <li>
+        <span className="pj-date">Fri, Dec 4</span> · Chimney kit delivered
+        <p>FedEx Ground delivered the chimney kit at 1:56 PM: one through-wall chimney set with a backside connection (534-128905). The heater was not in this shipment.</p>
+        <div className="pj-photos">
+          <figure><a href="/projects-assets/sauna/timeline/2026-12-04_12_chimney-kit-pick-ticket.jpg"><img src="/projects-assets/sauna/timeline/2026-12-04_12_chimney-kit-pick-ticket.jpg" alt="Bathing Brands pick ticket for one through-wall backside-connection chimney set, with addresses and order numbers blacked out" width="1600" height="1200" loading="lazy" /></a><figcaption>Chimney kit pick ticket</figcaption></figure>
+        </div>
+      </li>
+      <li>
+        <span className="pj-date">Fri, Dec 4</span> · Sauna door delivered
+        <p>XPO delivered the sauna door at 2:58 PM: one 110 lb pallet with liftgate service, shrink wrap intact on arrival.</p>
+        <div className="pj-photos">
+          <figure><a href="/projects-assets/sauna/timeline/2026-12-04_13_sauna-door-delivery-receipt.jpg"><img src="/projects-assets/sauna/timeline/2026-12-04_13_sauna-door-delivery-receipt.jpg" alt="XPO delivery receipt for one pallet labeled sauna door, 110 lb, with address, phone numbers and signature blacked out" width="1275" height="945" loading="lazy" /></a><figcaption>Door delivery receipt</figcaption></figure>
+        </div>
+      </li>
+      <li>
         <span className="pj-date">Next</span> · Waiting on the Finn Sauna delivery (wood first, then stove and chimney, then door), siding, window glass and interior.
       </li>
     </ol>
