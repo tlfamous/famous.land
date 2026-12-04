@@ -127,6 +127,15 @@ export default async function SaunaProjectPage() {
         </div>
       </li>
       <li>
+        <span className="pj-date">Fri, Dec 4</span> · Interior wood delivered
+        <p>The Finn Sauna interior wood arrived on a wrapped pallet: 99 boards of 8 ft thermo-aspen, 1×4 (15 × 90 mm) tongue-and-groove with a nickel gap. The heater and chimney kit are coming in a separate delivery.</p>
+        <div className="pj-photos">
+          <figure><a href="/projects-assets/sauna/timeline/2026-12-04_09_wood-pallet-in-truck.jpg"><img src="/projects-assets/sauna/timeline/2026-12-04_09_wood-pallet-in-truck.jpg" alt="Wrapped pallet of sauna wood strapped in a truck bed" width="1200" height="1600" loading="lazy" /></a><figcaption>Pallet in the truck</figcaption></figure>
+          <figure><a href="/projects-assets/sauna/timeline/2026-12-04_10_thermo-aspen-boards.jpg"><img src="/projects-assets/sauna/timeline/2026-12-04_10_thermo-aspen-boards.jpg" alt="Thermo-aspen tongue-and-groove board ends under the pallet wrap" width="1200" height="1600" loading="lazy" /></a><figcaption>Thermo-aspen T&amp;G</figcaption></figure>
+          <figure><a href="/projects-assets/sauna/timeline/2026-12-04_11_packing-slip.jpg"><img src="/projects-assets/sauna/timeline/2026-12-04_11_packing-slip.jpg" alt="Packing slip listing 99 thermo-aspen 1x4 tongue-and-groove boards, with address and order numbers blacked out" width="1200" height="1600" loading="lazy" /></a><figcaption>Packing slip (99 boards)</figcaption></figure>
+        </div>
+      </li>
+      <li>
         <span className="pj-date">Next</span> · Waiting on the Finn Sauna delivery (wood first, then stove and chimney, then door), siding, window glass and interior.
       </li>
     </ol>
