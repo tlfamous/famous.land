@@ -250,6 +250,14 @@ export default async function SaunaProjectPage() {
           <dt>Order</dt><dd>Amazon order 113-5146242-6105802, Nov 30, 2026. Arriving Dec 2, 2026.</dd>
           <dt>Cost</dt><dd>$14.86</dd>
         </dl>
+
+        <h3>Foil vapor barrier</h3>
+        <dl className="pj-specs">
+          <dt>Product</dt><dd>Harvia Aluminium Paper 1.25m × 30m² (SAS10001)</dd>
+          <dt>Role</dt><dd>Interior foil vapor barrier for the sauna walls</dd>
+          <dt>Order</dt><dd>Between Living order IRAYL0ACA, Dec 5, 2026. Expected Dec 18–22.</dd>
+          <dt>Cost</dt><dd>$130.99 ($91.00 + $39.99 standard bulky shipping, no tax)</dd>
+        </dl>
       </div>
     </div>
 
@@ -271,7 +279,8 @@ export default async function SaunaProjectPage() {
         <tr><td>Copper ring and flashing</td><td>16 oz copper: 18″ roll, or 24″ × 96″ sheet</td><td className="pj-num">$20.29/ft · $312.49</td><td><span className="pj-pill pj-muted">Planned</span></td></tr>
         <tr><td>High-temp silicone</td><td>Around penetrations only, not flue joints: Rutland 500 °F (clear or black) · Red Devil · DAP High Temp</td><td className="pj-num">$15.99 · $15.99 · $9.34</td><td><span className="pj-pill pj-muted">Planned</span></td></tr>
         <tr><td>Bench lights</td><td><strong>Cariitti Optical Light Bars 3M</strong> (glass, UL1598, 125 °C) vs <strong>PROSAUNAS 16′ LED kit</strong> (rated 200 °F / 93 °C, so under the benches only). Drivers go outside the hot room.</td><td className="pj-num">$770 · $298.35</td><td><span className="pj-pill pj-muted">Planned</span> pick one</td></tr>
-        <tr><td>Foil vapor barrier and tape</td><td>Harvia SAS10001 foil, about 323 sq ft · Nashua 330X foil tape or Harvia SAS10002 tape</td><td className="pj-num">$91 · $31.78 or $29</td><td><span className="pj-pill pj-muted">Planned</span></td></tr>
+        <tr><td>Foil vapor barrier</td><td>Harvia Aluminium Paper 1.25m × 30m² (SAS10001), about 323 sq ft</td><td className="pj-num">$91.00 + $39.99 shipping</td><td><span className="pj-pill pj-ok">Bought</span> Ordered Dec 5, expected Dec 18–22</td></tr>
+        <tr><td>Foil tape</td><td>Nashua 330X foil tape or Harvia SAS10002 tape</td><td className="pj-num">$31.78 or $29</td><td><span className="pj-pill pj-muted">Planned</span></td></tr>
       </tbody>
     </table></div>
   </section>
@@ -288,6 +297,7 @@ export default async function SaunaProjectPage() {
         <tr><td>Nov 6, 2026</td><td>Home Depot</td><td>Quikrete 60 lb ×20 ($97.00), welded wire mesh 42″ × 84″ ×4 ($71.48), tax $10.53. Picked up Nov 7.</td><td className="pj-num">$179.01</td></tr>
         <tr><td>Nov 20, 2026</td><td>Finn Sauna</td><td>Deposit on quote #348 (wood, stove, stones, chimney kit, door)</td><td className="pj-num">$5,376.50</td></tr>
         <tr><td>Nov 30, 2026</td><td>Amazon</td><td>3rd Gen 100% pure copper mesh (2 rolls with scissors), order 113-5146242-6105802. Tucked under the bottom of the dimple board (installed 4.5″ deep) around the slab perimeter. Arriving Dec 2.</td><td className="pj-num">$14.86</td></tr>
+        <tr><td>Dec 5, 2026</td><td>Between Living</td><td>Harvia Aluminium Paper 1.25m × 30m² (SAS10001) foil vapor barrier ($91.00) + standard bulky shipping ($39.99), no tax. Order IRAYL0ACA. Expected Dec 18–22.</td><td className="pj-num">$130.99</td></tr>
         <tr><td>TBD</td><td>Finn Sauna</td><td>Balance on quote #348</td><td className="pj-num pj-blank">to be filled in</td></tr>
         <tr><td>~Nov 1</td><td>?</td><td>XPS foam board</td><td className="pj-num pj-blank">to be filled in</td></tr>
         <tr><td>Nov</td><td>?</td><td>Lumber: 2×4s, 4×4s, form boards</td><td className="pj-num pj-blank">to be filled in</td></tr>
@@ -295,7 +305,7 @@ export default async function SaunaProjectPage() {
         <tr><td>Nov</td><td>?</td><td>OSB roof deck</td><td className="pj-num pj-blank">to be filled in</td></tr>
         <tr><td>Nov</td><td>?</td><td>Metal edge form, R-15 batts, fasteners</td><td className="pj-num pj-blank">to be filled in</td></tr>
       </tbody>
-      <tfoot><tr><td colSpan={3}>Recorded so far</td><td className="pj-num">$6,135.75</td></tr></tfoot>
+      <tfoot><tr><td colSpan={3}>Recorded so far</td><td className="pj-num">$6,266.74</td></tr></tfoot>
     </table></div>
     <p className="pj-note">Not counted: a Nov 15 Home Depot order for a rub brick and diamond polishing pads ($38.78) that may have been for finishing the slab edge. Needs confirming.</p>
   </section>
