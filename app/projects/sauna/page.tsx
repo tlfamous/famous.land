@@ -281,7 +281,7 @@ export default async function SaunaProjectPage() {
     <div className="pj-table-wrap"><table>
       <thead><tr><th>Item</th><th>Choice and options</th><th className="pj-num">Listed price</th><th>Status</th></tr></thead>
       <tbody>
-        <tr><td><strong>Finn Sauna order (quote #348)</strong></td><td>800 lineal ft 1×4 STS4 thermo-aspen T&amp;G · HUUM HIVE Flow 9.8 kW · 10 boxes of stones · HUUM backside thru-wall chimney kit · glass door with alder frame, 27⅛″ × 75″</td><td className="pj-num">Quote total $11,425.06 (Nov 20, before revision)</td><td><span className="pj-pill pj-ok">Ordered</span> Quote approved and deposit paid Nov 20; Finn ordered the wood Nov 24</td></tr>
+        <tr><td><strong>Finn Sauna order (quote #348)</strong></td><td>800 lineal ft 1×4 STS4 thermo-aspen T&amp;G · HUUM HIVE Flow 9.8 kW · 10 boxes of stones · HUUM backside thru-wall chimney kit · glass door with alder frame, 27⅛″ × 75″</td><td className="pj-num">Invoice #640 $10,753.00 (door $989.00, aspen $3,984.00, heater and stones $5,780.00; no tax). Quote #348 was $11,425.06 on Nov 20, before revision.</td><td><span className="pj-pill pj-ok">Bought</span> Invoice #640 (Sauna Materials Only) paid in full Dec 7: Nov 20 deposit $5,376.50 + Dec 7 balance $5,376.50</td></tr>
         <tr><td>Window glass</td><td>American Standard Ovation Curve 46–48 in. × 72 in. sliding frameless shower door, Silver Shine (model AM00845400.213)</td><td className="pj-num">$499.00</td><td><span className="pj-pill pj-ok">Bought</span> Picked up Feb 1, 2026</td></tr>
         <tr><td>Dimpled rainscreen</td><td>DRY-UP Dimple Board 4″ × 65′ roll (DB-04-R), slab perimeter</td><td className="pj-num">$38.95 + $27.43 freight</td><td><span className="pj-pill pj-ok">Bought</span> Delivered Jan 29, 2026</td></tr>
         <tr><td>Copper mesh (slab perimeter)</td><td>3rd Gen 100% pure copper mesh, 2 rolls with scissors. Tucked under the bottom of the dimple board (installed 4.5″ deep) around the ~27 ft slab perimeter (rustproof, mouse-resistant bug/rodent screen).</td><td className="pj-num">$14.86</td><td><span className="pj-pill pj-ok">Bought</span> Ordered Nov 30, arriving Dec 2, 2026</td></tr>
@@ -317,14 +317,14 @@ export default async function SaunaProjectPage() {
         <tr><td>Dec 5, 2026</td><td>Between Living</td><td>Harvia Aluminium Paper 1.25m × 30m² (SAS10001) foil vapor barrier ($91.00) + standard bulky shipping ($39.99), no tax. Order IRAYL0ACA. Expected Dec 18–22.</td><td className="pj-num">$130.99</td></tr>
         <tr><td>Dec 5, 2026</td><td>Home Depot</td><td>Nashua 330X Extreme Weather HVAC Foil Duct Tape, 2.83 in. × 50 yd. (model 1906077) ×2 ($63.56) + tax ($3.97), free standard shipping. Order WH55263111. Arriving Dec 6.</td><td className="pj-num">$67.53</td></tr>
         <tr><td>Dec 6, 2026</td><td>Sauna Marketplace</td><td>HUUM HK017-02 single-wall chimney pipe 0.5 m ×2 ($210), HK006-01 roof penetration 0–20° ($302), HK014 rain collar ($62), free shipping, no tax. Order #491564. No delivery estimate yet.</td><td className="pj-num">$574.00</td></tr>
-        <tr><td>TBD</td><td>Finn Sauna</td><td>Balance on quote #348</td><td className="pj-num pj-blank">to be filled in</td></tr>
+        <tr><td>Dec 7, 2026</td><td>Finn Sauna</td><td>Balance on invoice #640, Sauna Materials Only: alder-frame sauna door ($989.00), thermally modified aspen 1×4 (800 @ $4.98, $3,984.00), HUUM HIVE Flow 9.8 kW with 10 boxes of stones ($5,780.00), no tax. Invoice total $10,753.00 after the Nov 20 deposit. Paid by credit card.</td><td className="pj-num">$5,376.50</td></tr>
         <tr><td>~Nov 1</td><td>?</td><td>XPS foam board</td><td className="pj-num pj-blank">to be filled in</td></tr>
         <tr><td>Nov</td><td>?</td><td>Lumber: 2×4s, 4×4s, form boards</td><td className="pj-num pj-blank">to be filled in</td></tr>
         <tr><td>Nov</td><td>?</td><td>Plywood (curved ribs and lower sheathing)</td><td className="pj-num pj-blank">to be filled in</td></tr>
         <tr><td>Nov</td><td>?</td><td>OSB roof deck</td><td className="pj-num pj-blank">to be filled in</td></tr>
         <tr><td>Nov</td><td>?</td><td>Metal edge form, R-15 batts, fasteners</td><td className="pj-num pj-blank">to be filled in</td></tr>
       </tbody>
-      <tfoot><tr><td colSpan={3}>Recorded so far</td><td className="pj-num">$6,908.27</td></tr></tfoot>
+      <tfoot><tr><td colSpan={3}>Recorded so far</td><td className="pj-num">$12,284.77</td></tr></tfoot>
     </table></div>
     <p className="pj-note">Not counted: a Nov 15 Home Depot order for a rub brick and diamond polishing pads ($38.78) that may have been for finishing the slab edge. Needs confirming.</p>
   </section>
