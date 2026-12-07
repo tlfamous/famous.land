@@ -30,6 +30,15 @@ test("adminProjectIdForPath maps Famous Land paths onto FamousAdmin project ids"
   assert.equal(adminProjectIdForPath("/homes"), "homes");
   assert.equal(adminProjectIdForPath("/homes/manage"), "homes");
   assert.equal(adminProjectIdForPath("/quest/admin"), "quest");
-  assert.equal(adminProjectIdForPath("/projects"), "quest");
+  assert.equal(adminProjectIdForPath("/projects"), "projects");
+  assert.equal(adminProjectIdForPath("/projects/sauna"), "projects");
+  assert.equal(adminProjectIdForPath("/projects?x=1"), "projects");
+  assert.equal(adminProjectIdForPath("/projectsx"), "quest");
   assert.equal(adminProjectIdForPath("/alex"), "alex");
+});
+
+test("normalizeAdminNextPath keeps /projects and its sub-paths", () => {
+  assert.equal(normalizeAdminNextPath("/projects"), "/projects");
+  assert.equal(normalizeAdminNextPath("/projects/sauna"), "/projects/sauna");
+  assert.equal(normalizeAdminNextPath("/projectsx"), "/quest/admin");
 });

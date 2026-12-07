@@ -333,6 +333,7 @@ export function adminProjectIdForPath(nextPath: string) {
   if (path === "/alex" || path.startsWith("/alex/")) return "alex";
   if (path === "/homes" || path.startsWith("/homes/")) return "homes";
   if (path === "/july2026" || path.startsWith("/july2026/")) return "events";
+  if (path === "/projects" || path.startsWith("/projects/")) return "projects";
   return "quest";
 }
 
