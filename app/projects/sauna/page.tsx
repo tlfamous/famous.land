@@ -266,6 +266,14 @@ export default async function SaunaProjectPage() {
           <dt>Order</dt><dd>Home Depot order WH55263111, Dec 5, 2026. Arriving Dec 6.</dd>
           <dt>Cost</dt><dd>$67.53 ($63.56 + $3.97 tax, free standard shipping)</dd>
         </dl>
+
+        <h3>Through-roof chimney parts</h3>
+        <dl className="pj-specs">
+          <dt>Product</dt><dd>HUUM HK017-02 single-wall chimney pipe 0.5 m ×2, HK006-01 roof penetration 0–20°, HK014 rain collar</dd>
+          <dt>Role</dt><dd>Straight-up through-the-roof flue for the HUUM HIVE Flow, reusing parts from the Finn through-the-wall kit</dd>
+          <dt>Order</dt><dd>Sauna Marketplace order #491564, Dec 6, 2026. No delivery estimate yet.</dd>
+          <dt>Cost</dt><dd>$574.00 ($210 + $302 + $62, free shipping, no tax)</dd>
+        </dl>
       </div>
     </div>
 
@@ -289,6 +297,7 @@ export default async function SaunaProjectPage() {
         <tr><td>Bench lights</td><td><strong>Cariitti Optical Light Bars 3M</strong> (glass, UL1598, 125 °C) vs <strong>PROSAUNAS 16′ LED kit</strong> (rated 200 °F / 93 °C, so under the benches only). Drivers go outside the hot room.</td><td className="pj-num">$770 · $298.35</td><td><span className="pj-pill pj-muted">Planned</span> pick one</td></tr>
         <tr><td>Foil vapor barrier</td><td>Harvia Aluminium Paper 1.25m × 30m² (SAS10001), about 323 sq ft</td><td className="pj-num">$91.00 + $39.99 shipping</td><td><span className="pj-pill pj-ok">Bought</span> Ordered Dec 5, expected Dec 18–22</td></tr>
         <tr><td>Foil tape</td><td>Nashua 330X Extreme Weather HVAC Foil Duct Tape, 2.83 in. × 50 yd. (model 1906077) ×2</td><td className="pj-num">$63.56 + $3.97 tax</td><td><span className="pj-pill pj-ok">Bought</span> Ordered Dec 5, arriving Dec 6</td></tr>
+        <tr><td>Through-roof chimney parts</td><td>HUUM HK017-02 single-wall chimney pipe 0.5 m ×2 · HK006-01 roof penetration 0–20° · HK014 rain collar. Reuses parts from the Finn through-the-wall kit.</td><td className="pj-num">$210 + $302 + $62, free shipping</td><td><span className="pj-pill pj-ok">Bought</span> Ordered Dec 6, no delivery estimate yet</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -307,6 +316,7 @@ export default async function SaunaProjectPage() {
         <tr><td>Nov 30, 2026</td><td>Amazon</td><td>3rd Gen 100% pure copper mesh (2 rolls with scissors), order 113-5146242-6105802. Tucked under the bottom of the dimple board (installed 4.5″ deep) around the slab perimeter. Arriving Dec 2.</td><td className="pj-num">$14.86</td></tr>
         <tr><td>Dec 5, 2026</td><td>Between Living</td><td>Harvia Aluminium Paper 1.25m × 30m² (SAS10001) foil vapor barrier ($91.00) + standard bulky shipping ($39.99), no tax. Order IRAYL0ACA. Expected Dec 18–22.</td><td className="pj-num">$130.99</td></tr>
         <tr><td>Dec 5, 2026</td><td>Home Depot</td><td>Nashua 330X Extreme Weather HVAC Foil Duct Tape, 2.83 in. × 50 yd. (model 1906077) ×2 ($63.56) + tax ($3.97), free standard shipping. Order WH55263111. Arriving Dec 6.</td><td className="pj-num">$67.53</td></tr>
+        <tr><td>Dec 6, 2026</td><td>Sauna Marketplace</td><td>HUUM HK017-02 single-wall chimney pipe 0.5 m ×2 ($210), HK006-01 roof penetration 0–20° ($302), HK014 rain collar ($62), free shipping, no tax. Order #491564. No delivery estimate yet.</td><td className="pj-num">$574.00</td></tr>
         <tr><td>TBD</td><td>Finn Sauna</td><td>Balance on quote #348</td><td className="pj-num pj-blank">to be filled in</td></tr>
         <tr><td>~Nov 1</td><td>?</td><td>XPS foam board</td><td className="pj-num pj-blank">to be filled in</td></tr>
         <tr><td>Nov</td><td>?</td><td>Lumber: 2×4s, 4×4s, form boards</td><td className="pj-num pj-blank">to be filled in</td></tr>
@@ -314,7 +324,7 @@ export default async function SaunaProjectPage() {
         <tr><td>Nov</td><td>?</td><td>OSB roof deck</td><td className="pj-num pj-blank">to be filled in</td></tr>
         <tr><td>Nov</td><td>?</td><td>Metal edge form, R-15 batts, fasteners</td><td className="pj-num pj-blank">to be filled in</td></tr>
       </tbody>
-      <tfoot><tr><td colSpan={3}>Recorded so far</td><td className="pj-num">$6,334.27</td></tr></tfoot>
+      <tfoot><tr><td colSpan={3}>Recorded so far</td><td className="pj-num">$6,908.27</td></tr></tfoot>
     </table></div>
     <p className="pj-note">Not counted: a Nov 15 Home Depot order for a rub brick and diamond polishing pads ($38.78) that may have been for finishing the slab edge. Needs confirming.</p>
   </section>
