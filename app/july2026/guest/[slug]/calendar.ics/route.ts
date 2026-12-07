@@ -1,4 +1,5 @@
 import { guestAssignments } from "../../../data";
+import { requireJulyAdminRedirect } from "../../../admin/auth";
 
 type GuestCalendarRouteProps = {
   params: Promise<{
@@ -29,7 +30,10 @@ export function generateStaticParams() {
   }));
 }
 
-export async function GET(_request: Request, { params }: GuestCalendarRouteProps) {
+export async function GET(request: Request, { params }: GuestCalendarRouteProps) {
+  const denied = await requireJulyAdminRedirect(request);
+  if (denied) return denied;
+
   const { slug } = await params;
   const guest = guestAssignments.find((assignment) => assignment.slug === slug);
 
@@ -87,7 +91,7 @@ export async function GET(_request: Request, { params }: GuestCalendarRouteProps
 
   return new Response(`${lines.join("\r\n")}\r\n`, {
     headers: {
-      "cache-control": "public, max-age=3600",
+      "cache-control": "private, no-store",
       "content-disposition": `attachment; filename="famous-land-july-2026-${guest.slug}.ics"`,
       "content-type": "text/calendar; charset=utf-8"
     }

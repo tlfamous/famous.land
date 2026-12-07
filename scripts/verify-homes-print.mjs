@@ -29,10 +29,11 @@ Options:
   --help               Show this help
 
 Discovery:
-  With no --slug option, set HOMES_PRINT_ADMIN_PASSWORD (preferred) or
-  FAMOUS_LAND_ADMIN_PASSWORD. The verifier signs in, reads /api/homes, and checks
-  every active published guide. HOMES_PRINT_GUIDE_SLUGS may supply a comma-separated
-  list without an admin login.
+  With no --slug option, set HOMES_PRINT_ADMIN_COOKIE to a signed-in admin session
+  cookie, then the verifier reads /api/homes and checks every active published
+  guide. HOMES_PRINT_GUIDE_SLUGS may supply a comma-separated list without an
+  admin session. Password sign-in on famous.land has been removed; use the
+  admin.famous.land SSO handoff to obtain a session cookie.
 
 Browser:
   The verifier uses an installed Google Chrome by default. Set
@@ -116,78 +117,36 @@ function cookieHeader(response) {
 async function discoverPublishedSlugs(baseUrl) {
   const suppliedCookie = process.env.HOMES_PRINT_ADMIN_COOKIE?.trim();
   let cookie = suppliedCookie;
-  let createdSession = false;
 
   if (!cookie) {
-    const password =
-      process.env.HOMES_PRINT_ADMIN_PASSWORD ?? process.env.FAMOUS_LAND_ADMIN_PASSWORD;
-    if (!password) {
-      throw new Error(
-        "Guide discovery requires HOMES_PRINT_ADMIN_PASSWORD, " +
-          "FAMOUS_LAND_ADMIN_PASSWORD, HOMES_PRINT_ADMIN_COOKIE, or explicit --slug values."
-      );
-    }
-
-    const origin = new URL(baseUrl).origin;
-    const response = await fetch(new URL("/api/admin/session", baseUrl), {
-      method: "POST",
-      redirect: "manual",
-      headers: {
-        "content-type": "application/json",
-        origin
-      },
-      body: JSON.stringify({ password, next: "/homes" })
-    });
-    if (!response.ok) {
-      throw new Error(
-        `Admin sign-in failed (${response.status}): ${await responseError(
-          response,
-          "Unable to discover published guides."
-        )}`
-      );
-    }
-    cookie = cookieHeader(response);
-    assert(cookie, "Admin sign-in did not return a session cookie.");
-    createdSession = true;
+    throw new Error(
+      "Guide discovery requires HOMES_PRINT_ADMIN_COOKIE or explicit --slug values. " +
+        "famous.land password sign-in has been removed."
+    );
   }
 
-  try {
-    const response = await fetch(new URL("/api/homes", baseUrl), {
-      headers: { cookie }
-    });
-    if (!response.ok) {
-      throw new Error(
-        `Homes discovery failed (${response.status}): ${await responseError(
-          response,
-          "Unable to list published guides."
-        )}`
-      );
-    }
-
-    const payload = await response.json();
-    assert(Array.isArray(payload?.data), "The Homes API returned an invalid home list.");
-    return payload.data
-      .filter(
-        (home) =>
-          home?.isPublic === true &&
-          home?.rentalState === "active" &&
-          typeof home?.slug === "string"
-      )
-      .map((home) => validateSlug(home.slug));
-  } finally {
-    if (createdSession) {
-      const response = await fetch(new URL("/api/admin/session", baseUrl), {
-        method: "DELETE",
-        headers: {
-          cookie,
-          origin: new URL(baseUrl).origin
-        }
-      }).catch(() => undefined);
-      if (response && !response.ok) {
-        console.warn(`Warning: temporary print-verification session logout returned ${response.status}.`);
-      }
-    }
+  const response = await fetch(new URL("/api/homes", baseUrl), {
+    headers: { cookie }
+  });
+  if (!response.ok) {
+    throw new Error(
+      `Homes discovery failed (${response.status}): ${await responseError(
+        response,
+        "Unable to list published guides."
+      )}`
+    );
   }
+
+  const payload = await response.json();
+  assert(Array.isArray(payload?.data), "The Homes API returned an invalid home list.");
+  return payload.data
+    .filter(
+      (home) =>
+        home?.isPublic === true &&
+        home?.rentalState === "active" &&
+        typeof home?.slug === "string"
+    )
+    .map((home) => validateSlug(home.slug));
 }
 
 function requireCommand(command, installHint) {

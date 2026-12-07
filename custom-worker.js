@@ -47,7 +47,12 @@ export default {
 
     const response = await handler.fetch(request, env, ctx);
 
-    if (url.pathname === "/homes" || url.pathname.startsWith("/homes/")) {
+    if (
+      url.pathname === "/homes" ||
+      url.pathname.startsWith("/homes/") ||
+      url.pathname === "/july2026" ||
+      url.pathname.startsWith("/july2026/")
+    ) {
       const headers = new Headers(response.headers);
       headers.set("Cache-Control", "private, no-store, max-age=0");
       headers.set("Referrer-Policy", "no-referrer");

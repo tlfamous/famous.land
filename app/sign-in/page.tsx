@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { AdminSignInForm } from "./AdminSignInForm";
 import { isAdminSignedIn, normalizeAdminNextPath } from "@/lib/adminAuth";
 
 export const dynamic = "force-dynamic";
@@ -16,6 +15,23 @@ type SignInPageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 };
 
+function adminHubUrl() {
+  const configured = process.env.FAMOUS_ADMIN_SSO_URL?.trim();
+
+  if (configured) {
+    try {
+      const parsed = new URL(configured);
+      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+        return `${parsed.origin}${parsed.pathname}`.replace(/\/$/, "") || "https://admin.famous.land";
+      }
+    } catch {
+      // Fall through to the production admin hub.
+    }
+  }
+
+  return "https://admin.famous.land";
+}
+
 export default async function SignInPage({ searchParams }: SignInPageProps) {
   const params = (await searchParams) ?? {};
   const requestedNext = Array.isArray(params.next) ? params.next.at(-1) : params.next;
@@ -23,5 +39,5 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
 
   if (await isAdminSignedIn()) redirect(nextPath);
 
-  return <AdminSignInForm nextPath={nextPath} />;
+  redirect(adminHubUrl());
 }

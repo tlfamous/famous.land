@@ -1,3 +1,5 @@
+import { requireJulyAdminRedirect } from "../admin/auth";
+
 const calendarLines = [
   "BEGIN:VCALENDAR",
   "VERSION:2.0",
@@ -100,10 +102,13 @@ const calendarLines = [
   "END:VCALENDAR"
 ];
 
-export function GET() {
+export async function GET(request: Request) {
+  const denied = await requireJulyAdminRedirect(request);
+  if (denied) return denied;
+
   return new Response(`${calendarLines.join("\r\n")}\r\n`, {
     headers: {
-      "cache-control": "public, max-age=3600",
+      "cache-control": "private, no-store",
       "content-disposition": 'attachment; filename="july-2026-lake-weekend.ics"',
       "content-type": "text/calendar; charset=utf-8"
     }

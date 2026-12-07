@@ -1,3 +1,5 @@
+import { requireJulyAdminRedirect } from "../admin/auth";
+
 const hostContactLines = [
   "BEGIN:VCARD",
   "VERSION:3.0",
@@ -10,10 +12,13 @@ const hostContactLines = [
   "END:VCARD"
 ];
 
-export function GET() {
+export async function GET(request: Request) {
+  const denied = await requireJulyAdminRedirect(request);
+  if (denied) return denied;
+
   return new Response(`${hostContactLines.join("\r\n")}\r\n`, {
     headers: {
-      "cache-control": "public, max-age=3600",
+      "cache-control": "private, no-store",
       "content-disposition": 'attachment; filename="july-weekend-host.vcf"',
       "content-type": "text/vcard; charset=utf-8"
     }
