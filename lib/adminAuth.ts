@@ -7,10 +7,6 @@ const productionCookieName = "__Host-famous_land_operator";
 const developmentCookieName = "famous_land_operator";
 const sessionLifetimeMs = 30 * 24 * 60 * 60 * 1000;
 const sessionLifetimeSeconds = sessionLifetimeMs / 1000;
-const failureWindowMs = 15 * 60 * 1000;
-const blockedWindowMs = 30 * 60 * 1000;
-const attemptRetentionMs = 48 * 60 * 60 * 1000;
-const maxFailures = 100;
 const defaultAuthVersion = "1";
 
 type D1RunResult = {
@@ -38,7 +34,6 @@ type FamousLandD1 = {
 type RuntimeEnv = {
   DB?: FamousLandD1;
   famous_land_quest?: FamousLandD1;
-  FAMOUS_LAND_ADMIN_PASSWORD?: string;
   FAMOUS_LAND_AUTH_VERSION?: string;
 };
 
@@ -78,12 +73,6 @@ export type AdminRequestAuthorization =
   | { ok: true; session: AdminSession }
   | { ok: false; response: NextResponse };
 
-export type AdminSignInResult =
-  | { ok: true; session: AdminSession; token: string }
-  | { ok: false; reason: "invalid" }
-  | { ok: false; reason: "blocked"; retryAfterSeconds: number }
-  | { ok: false; reason: "unavailable" };
-
 export type TrustedAdminSignInResult =
   | { ok: true; session: AdminSession; token: string }
   | { ok: false; reason: "unavailable" };
@@ -114,9 +103,7 @@ async function getAuthConfig() {
     authVersion:
       env?.FAMOUS_LAND_AUTH_VERSION ??
       process.env.FAMOUS_LAND_AUTH_VERSION ??
-      defaultAuthVersion,
-    password:
-      env?.FAMOUS_LAND_ADMIN_PASSWORD ?? process.env.FAMOUS_LAND_ADMIN_PASSWORD
+      defaultAuthVersion
   };
 }
 
@@ -198,17 +185,6 @@ async function sha256Hex(value: string) {
   return Array.from(new Uint8Array(digest), (byte) =>
     byte.toString(16).padStart(2, "0")
   ).join("");
-}
-
-async function constantTimeEqual(left: string, right: string) {
-  const [leftHash, rightHash] = await Promise.all([sha256Hex(left), sha256Hex(right)]);
-  let difference = leftHash.length ^ rightHash.length;
-
-  for (let index = 0; index < leftHash.length; index += 1) {
-    difference |= leftHash.charCodeAt(index) ^ rightHash.charCodeAt(index);
-  }
-
-  return difference === 0;
 }
 
 function isProductionSecureRequest(request: Request) {
@@ -339,8 +315,8 @@ export function normalizeAdminNextPath(value: string | null | undefined, fallbac
       path === "/homes" ||
       path === "/homes/manage" ||
       path.startsWith("/homes/manage/") ||
-      path === "/july2026/admin" ||
-      path.startsWith("/july2026/admin/") ||
+      path === "/july2026" ||
+      path.startsWith("/july2026/") ||
       path === "/projects" ||
       path.startsWith("/projects/");
 
@@ -349,6 +325,15 @@ export function normalizeAdminNextPath(value: string | null | undefined, fallbac
   } catch {
     return fallback;
   }
+}
+
+
+export function adminProjectIdForPath(nextPath: string) {
+  const path = nextPath.split("?")[0] || nextPath;
+  if (path === "/alex" || path.startsWith("/alex/")) return "alex";
+  if (path === "/homes" || path.startsWith("/homes/")) return "homes";
+  if (path === "/july2026" || path.startsWith("/july2026/")) return "events";
+  return "quest";
 }
 
 export async function requireAdminPage(nextPath = "/quest/admin"): Promise<void> {
@@ -458,97 +443,6 @@ export async function requireAdminAction(nextPath = "/quest/admin") {
   return session;
 }
 
-async function clientBucket(request: Request) {
-  const client =
-    request.headers.get("cf-connecting-ip") ??
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    request.headers.get("x-real-ip") ??
-    "unknown";
-  return (await sha256Hex(`admin-login:${client}`)).slice(0, 32);
-}
-
-async function recentAttempts(backend: AuthBackend, bucket: string, now: Date) {
-  const cutoff = new Date(now.getTime() - blockedWindowMs - failureWindowMs).toISOString();
-
-  if (backend.kind === "d1") {
-    const result = await backend.d1
-      .prepare(
-        `select attempted_at, succeeded, blocked_until
-         from admin_login_attempts
-         where client_bucket = ? and attempted_at >= ?
-         order by attempted_at desc
-         limit 100`
-      )
-      .bind(bucket, cutoff)
-      .all<AdminLoginAttemptRow>();
-    return result.results ?? [];
-  }
-
-  return backend.store.attempts
-    .filter((attempt) => attempt.client_bucket === bucket && attempt.attempted_at >= cutoff)
-    .sort((left, right) => right.attempted_at.localeCompare(left.attempted_at));
-}
-
-function currentBlock(attempts: AdminLoginAttemptRow[], now: Date) {
-  const blockedUntil = attempts
-    .map((attempt) => attempt.blocked_until)
-    .filter((value): value is string => Boolean(value))
-    .sort()
-    .at(-1);
-
-  if (!blockedUntil) return undefined;
-  const blockedUntilTime = new Date(blockedUntil).getTime();
-  if (!Number.isFinite(blockedUntilTime) || blockedUntilTime <= now.getTime()) return undefined;
-  return Math.max(1, Math.ceil((blockedUntilTime - now.getTime()) / 1000));
-}
-
-function currentFailureCount(attempts: AdminLoginAttemptRow[], now: Date) {
-  const cutoff = now.getTime() - failureWindowMs;
-  const latestSuccess = attempts.find((attempt) => Boolean(attempt.succeeded))?.attempted_at;
-
-  return attempts.filter((attempt) => {
-    if (Boolean(attempt.succeeded)) return false;
-    const time = new Date(attempt.attempted_at).getTime();
-    return time >= cutoff && (!latestSuccess || attempt.attempted_at > latestSuccess);
-  }).length;
-}
-
-async function recordAttempt(
-  backend: AuthBackend,
-  bucket: string,
-  succeeded: boolean,
-  blockedUntil?: string
-) {
-  const row = {
-    id: crypto.randomUUID(),
-    client_bucket: bucket,
-    attempted_at: new Date().toISOString(),
-    succeeded,
-    blocked_until: blockedUntil
-  };
-
-  if (backend.kind === "d1") {
-    await backend.d1
-      .prepare(
-        `insert into admin_login_attempts
-           (id, client_bucket, attempted_at, succeeded, blocked_until)
-         values (?, ?, ?, ?, ?)`
-      )
-      .bind(row.id, bucket, row.attempted_at, succeeded ? 1 : 0, blockedUntil ?? null)
-      .run();
-    await backend.d1
-      .prepare("delete from admin_login_attempts where attempted_at < ?")
-      .bind(new Date(Date.now() - attemptRetentionMs).toISOString())
-      .run();
-    return;
-  }
-
-  backend.store.attempts.push(row);
-  backend.store.attempts = backend.store.attempts.filter(
-    (attempt) => attempt.attempted_at >= new Date(Date.now() - attemptRetentionMs).toISOString()
-  );
-}
-
 async function createSession(backend: AuthBackend, authVersion: string) {
   const now = new Date();
   const token = randomHex(32);
@@ -595,46 +489,6 @@ export async function createTrustedAdminSession(): Promise<TrustedAdminSignInRes
     return { ok: true, ...created };
   } catch (error) {
     console.error("Famous Land trusted admin sign-in failed", error);
-    return { ok: false, reason: "unavailable" };
-  }
-}
-
-export async function signInAdmin(request: Request, suppliedPassword: string): Promise<AdminSignInResult> {
-  try {
-    const backend = await getAuthBackend();
-    const config = await getAuthConfig();
-    if (!backend || !config.password) return { ok: false, reason: "unavailable" };
-
-    const bucket = await clientBucket(request);
-    const now = new Date();
-    const attempts = await recentAttempts(backend, bucket, now);
-    const retryAfterSeconds = currentBlock(attempts, now);
-    if (retryAfterSeconds) return { ok: false, reason: "blocked", retryAfterSeconds };
-
-    if (!(await constantTimeEqual(suppliedPassword, config.password))) {
-      const failureCount = currentFailureCount(attempts, now) + 1;
-      const blockedUntil =
-        failureCount >= maxFailures
-          ? new Date(now.getTime() + blockedWindowMs).toISOString()
-          : undefined;
-      await recordAttempt(backend, bucket, false, blockedUntil);
-
-      if (blockedUntil) {
-        return {
-          ok: false,
-          reason: "blocked",
-          retryAfterSeconds: Math.ceil(blockedWindowMs / 1000)
-        };
-      }
-
-      return { ok: false, reason: "invalid" };
-    }
-
-    await recordAttempt(backend, bucket, true);
-    const created = await createSession(backend, config.authVersion);
-    return { ok: true, ...created };
-  } catch (error) {
-    console.error("Famous Land admin sign-in failed", error);
     return { ok: false, reason: "unavailable" };
   }
 }

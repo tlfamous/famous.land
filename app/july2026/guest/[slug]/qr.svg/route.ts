@@ -1,5 +1,6 @@
 import QRCode from "qrcode";
 import { guestAssignments } from "../../../data";
+import { requireJulyAdminRedirect } from "../../../admin/auth";
 
 type GuestQrRouteProps = {
   params: Promise<{
@@ -18,6 +19,9 @@ export function generateStaticParams() {
 }
 
 export async function GET(request: Request, { params }: GuestQrRouteProps) {
+  const denied = await requireJulyAdminRedirect(request);
+  if (denied) return denied;
+
   const { slug } = await params;
   const guest = guestAssignments.find((assignment) => assignment.slug === slug);
 
@@ -58,7 +62,7 @@ export async function GET(request: Request, { params }: GuestQrRouteProps) {
 
   return new Response(svg, {
     headers: {
-      "cache-control": "public, max-age=3600",
+      "cache-control": "private, no-store",
       "content-disposition": `inline; filename="famous-land-july-2026-${guest.slug}-qr.svg"`,
       "content-type": "image/svg+xml; charset=utf-8"
     }

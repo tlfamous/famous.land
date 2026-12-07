@@ -17,6 +17,12 @@ const nextConfig: NextConfig = {
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" }
     ];
 
+    const privateJulyHeaders = [
+      { key: "Cache-Control", value: "private, no-store, max-age=0" },
+      { key: "Referrer-Policy", value: "no-referrer" },
+      { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }
+    ];
+
     return [
       {
         source: "/homes",
@@ -33,6 +39,14 @@ const nextConfig: NextConfig = {
       {
         source: "/alex/:path*",
         headers: privateAlexHeaders
+      },
+      {
+        source: "/july2026",
+        headers: privateJulyHeaders
+      },
+      {
+        source: "/july2026/:path*",
+        headers: privateJulyHeaders
       }
     ];
   },

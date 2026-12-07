@@ -1,10 +1,14 @@
 import QRCode from "qrcode";
+import { requireJulyAdminRedirect } from "../admin/auth";
 
 function escapeSvgText(value: string) {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  const denied = await requireJulyAdminRedirect(request);
+  if (denied) return denied;
+
   const portalUrl = "https://famous.land/july2026";
   const qrSvg = await QRCode.toString(portalUrl, {
     color: {
@@ -25,7 +29,7 @@ export async function GET() {
 
   return new Response(svg, {
     headers: {
-      "cache-control": "public, max-age=3600",
+      "cache-control": "private, no-store",
       "content-disposition": 'inline; filename="famous-land-july-2026-portal-qr.svg"',
       "content-type": "image/svg+xml; charset=utf-8"
     }

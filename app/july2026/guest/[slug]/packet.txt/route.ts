@@ -1,4 +1,5 @@
 import { getGuestPacketText, guestAssignments } from "../../../data";
+import { requireJulyAdminRedirect } from "../../../admin/auth";
 
 type GuestPacketRouteProps = {
   params: Promise<{
@@ -12,7 +13,10 @@ export function generateStaticParams() {
   }));
 }
 
-export async function GET(_request: Request, { params }: GuestPacketRouteProps) {
+export async function GET(request: Request, { params }: GuestPacketRouteProps) {
+  const denied = await requireJulyAdminRedirect(request);
+  if (denied) return denied;
+
   const { slug } = await params;
   const guest = guestAssignments.find((assignment) => assignment.slug === slug);
 
@@ -27,7 +31,7 @@ export async function GET(_request: Request, { params }: GuestPacketRouteProps) 
 
   return new Response(getGuestPacketText(guest), {
     headers: {
-      "cache-control": "public, max-age=3600",
+      "cache-control": "private, no-store",
       "content-disposition": `attachment; filename="famous-land-july-2026-${guest.slug}-stay-details.txt"`,
       "content-type": "text/plain; charset=utf-8"
     }

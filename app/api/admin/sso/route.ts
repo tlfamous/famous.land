@@ -1,6 +1,7 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextResponse } from "next/server";
 import {
+  adminProjectIdForPath,
   attachAdminSessionCookie,
   createTrustedAdminSession,
   normalizeAdminNextPath
@@ -59,7 +60,7 @@ export async function GET(request: Request) {
 
   // Alex owns its web session at alex.famous.land. Forward the original
   // single-use code there so its Worker can redeem it exactly once.
-  if (projectIdForNextPath(nextPath) === "alex") {
+  if (adminProjectIdForPath(nextPath) === "alex") {
     return alexHandoffRedirect(code);
   }
 
@@ -75,7 +76,7 @@ export async function GET(request: Request) {
       "content-type": "application/json",
       "x-famous-admin-sso-secret": config.secret
     },
-    body: JSON.stringify({ projectId: projectIdForNextPath(nextPath), code }),
+    body: JSON.stringify({ projectId: adminProjectIdForPath(nextPath), code }),
     cache: "no-store"
   }).catch(() => null);
 
@@ -89,13 +90,4 @@ export async function GET(request: Request) {
   response.headers.set("Referrer-Policy", "no-referrer");
   attachAdminSessionCookie(response, request, session.token);
   return response;
-}
-
-function projectIdForNextPath(nextPath: string) {
-  if (nextPath === "/alex" || nextPath.startsWith("/alex/")) return "alex";
-  if (nextPath === "/homes" || nextPath.startsWith("/homes/")) return "homes";
-  if (nextPath === "/july2026/admin" || nextPath.startsWith("/july2026/admin/")) {
-    return "events";
-  }
-  return "quest";
 }
